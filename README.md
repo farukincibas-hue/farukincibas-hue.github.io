@@ -47,9 +47,17 @@ under `/dynamitearena-legal/`, served at the same kind of address. Their source 
   from and out to the page navy, so bands can follow each other in any order. A new game gets a
   new `.world-<name>` class next to those two.
 - Motion is an enhancement. `assets/home.js` adds it through `data-*` hooks (`data-reveal`,
-  `data-reveal-group`, `data-count`, `data-lit-words`, `data-burst`, `data-loop`); without the
-  script, or with "reduce motion" on, every section shows its final state and every number its
-  real value.
+  `data-reveal-group`, `data-split`, `data-count`, `data-lit-words`, `data-burst`, `data-loop`,
+  `data-cinema`); without the script, or with "reduce motion" on, every section shows its final
+  state and every number its real value. What the home page does, top to bottom:
+  - a ~1s brand intro (logo and a burning fuse) once per browser session (`sessionStorage`
+    key `mm-intro`, set by the small inline script in `<head>`); the hero's entrance waits for it;
+  - the header floats over the hero and frosts on scroll; the hero art follows the mouse slightly
+    and drifts slower than the page;
+  - `.cinema`: the 720p gameplay loop grows from a card to full screen while its tall section
+    scrolls past (`--p` 0→1); `data-split` headings open word by word;
+  - with a mouse only: a ring trails the cursor and the main buttons lean towards it;
+  - the footer ends on an SVG "MAIN MODE" wordmark that always fits the container width.
 - Breakpoints live only in `site.css`: 940px (two columns stack), 720px (three columns stack),
   560px (phone).
 - GitHub Pages lets browsers keep a file for 10 minutes. When a page's new markup needs the new
@@ -95,12 +103,13 @@ under `/dynamitearena-legal/`, served at the same kind of address. Their source 
 A game played in landscape (DynamiteArena) uses 1280×720 screenshots named
 `<slug>-shot-<name>.webp`, plus a 1920×1080 `<slug>-shot-<name>-full.webp` that the press kit
 links as the downloadable original. Use the wide variants instead of the phone ones:
-`.device-stage` on the homepage (`.device-main` plays a gameplay loop, `.device-side` holds one
-screenshot, `.device-cutout` is a hero portrait), `.product-stage-wide` and `.shot-grid-wide` on
+`.device-stage` on the homepage (`.device-main` and `.device-side` hold two screenshots,
+`.device-cutout` is a hero portrait; the gameplay loop plays in `.cinema` above it), `.product-stage-wide` and `.shot-grid-wide` on
 the product page, `.press-assets-wide` in the press kit. Take the shots from the game's Play
 store set so the site and the store match.
 
-The homepage loop is 4–6 seconds of real gameplay, muted, 960×540, cut from the game's own
+The homepage loop is 4–6 seconds of real gameplay, muted, 1280×720, shown full screen by
+`.cinema` (`<slug>-loop-<name>-720.*`), cut from the game's own
 footage (DynamiteArena: the store-video takes in `Desktop/Google Ads/DynamiteArena/video_cekim_*`,
 whose `.log` files list every chain and super by time). Ship it as
 `<slug>-loop-<name>.webm` (VP9) and `.mp4` (H.264, `+faststart`), each under 1.5 MB, plus a

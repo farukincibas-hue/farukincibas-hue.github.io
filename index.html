@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&amp;family=Inter:opsz,wght@14..32,400..700&amp;display=swap" />
-  <link rel="stylesheet" href="/assets/site.css?v=2026-12-02e" />
+  <link rel="stylesheet" href="/assets/site.css?v=2026-12-02g" />
   <link rel="preload" as="image" href="/assets/dynamitearena-keyart.webp" media="(min-width: 721px)" />
   <link rel="preload" as="image" href="/assets/dynamitearena-keyart-960.webp" media="(max-width: 720px)" />
   <meta property="og:type" content="website" />
@@ -19,9 +19,15 @@
   <meta property="og:description" content="Every game has a main mode. We build that one first." />
   <meta property="og:url" content="https://mainmodestudio.com/" />
   <meta property="og:image" content="https://mainmodestudio.com/assets/dynamitearena-feature.webp" />
-  <script src="/assets/home.js?v=2026-12-02e" defer></script>
+  <script src="/assets/home.js?v=2026-12-02g" defer></script>
+  <!-- Short brand intro, once per browser session, never with reduced motion (see .intro in site.css) -->
+  <script>try{if(!sessionStorage.getItem('mm-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-on');sessionStorage.setItem('mm-intro','1')}}catch(e){}</script>
 </head>
 <body class="home">
+  <div class="intro" aria-hidden="true">
+    <div class="intro-mark"><img src="/main-mode-studio-logo.png" alt="" width="64" height="64" /><span>Main Mode Studio</span></div>
+    <span class="intro-fuse"><i></i></span>
+  </div>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header site-header-float" data-float-header>
@@ -30,12 +36,16 @@
       <span>Main Mode Studio</span>
     </a>
     <nav class="site-nav" aria-label="Primary navigation">
-      <a href="#games">Games</a>
-      <a href="#heroes">Heroes</a>
-      <a href="#studio">Studio</a>
-      <a href="#faq">FAQ</a>
+      <a href="#games" data-spy>Games</a>
+      <a href="#heroes" data-spy>Heroes</a>
+      <a href="#studio" data-spy>Studio</a>
+      <a href="#faq" data-spy>FAQ</a>
       <a class="nav-pill" href="https://www.youtube.com/@MainModeStudio" target="_blank" rel="noopener">YouTube <span aria-hidden="true">↗</span></a>
     </nav>
+    <button class="sound-toggle" type="button" aria-pressed="false" data-sound-toggle hidden>
+      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="sound-label" data-sound-label>Sound off</span>
+    </button>
   </header>
 
   <main id="main-content">
@@ -83,7 +93,7 @@
       <div class="wrap games-head">
         <div class="games-intro" data-reveal>
           <p class="eyebrow">The catalog</p>
-          <h2 class="section-title" id="games-title">The games</h2>
+          <h2 class="section-title" id="games-title" data-split>The games</h2>
         </div>
         <!-- One row per game, in the same order as the .world bands below (README). -->
         <ol class="game-index" aria-label="Games in the catalog" data-reveal-group>
@@ -108,19 +118,29 @@
         </ol>
       </div>
 
+      <!-- Scroll moment: real gameplay grows from a card to full screen (home.js sets --p from 0 to 1). -->
+      <div class="cinema" data-cinema>
+        <div class="cinema-sticky">
+          <div class="cinema-frame">
+            <video muted loop playsinline preload="none" width="1280" height="720" poster="/assets/dynamitearena-loop-chain-720-poster.webp" aria-label="DynamiteArena gameplay: a chain of dynamite blasts sweeping across an icy arena" data-loop>
+              <source src="/assets/dynamitearena-loop-chain-720.webm" type="video/webm" />
+              <source src="/assets/dynamitearena-loop-chain-720.mp4" type="video/mp4" />
+            </video>
+            <div class="cinema-copy">
+              <p class="cinema-kicker"><span class="cinema-dot" aria-hidden="true"></span>DynamiteArena · real gameplay</p>
+              <p class="cinema-title">Every blast changes the arena.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- One .world band per game: its own light and accent (README). -->
       <div class="world world-dynamite">
         <div class="wrap">
           <article class="game-feature" id="dynamitearena" aria-labelledby="dynamitearena-title">
             <div class="game-feature-media" data-reveal>
               <div class="device-stage">
-                <div class="device device-main">
-                  <video muted loop playsinline preload="none" width="960" height="540" poster="/assets/dynamitearena-loop-chain-poster.webp" aria-label="DynamiteArena gameplay: a chain of dynamite blasts sweeping across an icy arena" data-loop>
-                    <source src="/assets/dynamitearena-loop-chain.webm" type="video/webm" />
-                    <source src="/assets/dynamitearena-loop-chain.mp4" type="video/mp4" />
-                  </video>
-                  <span class="device-tag">Real gameplay</span>
-                </div>
+                <div class="device device-main"><img src="/assets/dynamitearena-shot-closing-walls.webp" alt="Rising walls close in on the last two players" width="1280" height="720" loading="lazy" /></div>
                 <div class="device device-side"><img src="/assets/dynamitearena-shot-giant-dynamite.webp" alt="Blaster's Giant dynamite blasting a cross of fire through the crates" width="1280" height="720" loading="lazy" /></div>
                 <img class="device-cutout" src="/assets/dynamitearena-hero-blaster-full.webp" alt="" width="768" height="1152" loading="lazy" />
               </div>
@@ -152,7 +172,7 @@
           <div class="roster" id="heroes" data-roster>
             <div class="roster-head">
               <div>
-                <h3 id="heroes-title">Pick your hero</h3>
+                <h3 id="heroes-title" data-split>Pick your hero</h3>
                 <p>Every DynamiteArena hero brings a super of their own. Pick one to bring them forward.</p>
               </div>
               <div class="rail-controls" data-rail-controls>
@@ -239,7 +259,7 @@
       <div class="wrap">
         <p class="eyebrow">Where things stand</p>
         <div class="section-head" data-reveal>
-          <h2 class="section-title" id="stages-title">From paper to your phone</h2>
+          <h2 class="section-title" id="stages-title" data-split>From paper to your phone</h2>
           <p>Every game moves through the same four stages. This is where each one is today.</p>
         </div>
         <div class="stage-track" aria-hidden="true" data-stage-track><span></span></div>
@@ -274,7 +294,7 @@
         <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Principles</p>
-            <h2 class="section-title" id="principles-title">How the studio works</h2>
+            <h2 class="section-title" id="principles-title" data-split>How the studio works</h2>
           </div>
         </div>
         <ol class="principles" data-reveal-group>
@@ -289,7 +309,7 @@
       <div class="wrap studio-grid">
         <div class="studio-copy" data-reveal>
           <img class="studio-mark" src="/main-mode-studio-logo.png" alt="" width="64" height="64" loading="lazy" />
-          <h2 id="studio-title">One person.<br />Every system.</h2>
+          <h2 id="studio-title" data-split>One person.<br />Every system.</h2>
           <p class="lead">Main Mode Studio is one person who designs the systems, writes the code, balances the numbers and ships the builds.</p>
           <p>That keeps the catalog small on purpose: a release goes out when it still holds up on the tenth run, not the first.</p>
         </div>
@@ -312,7 +332,7 @@
         <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Questions</p>
-            <h2 class="section-title" id="faq-title">Good to know</h2>
+            <h2 class="section-title" id="faq-title" data-split>Good to know</h2>
           </div>
         </div>
         <div class="faq-grid" data-reveal-group>
@@ -332,7 +352,7 @@
       <div class="footer-lead">
         <div>
           <p class="eyebrow">Stay in the loop</p>
-          <h2>See what we<br />build next.</h2>
+          <h2 data-split>See what we<br />build next.</h2>
         </div>
         <a class="button button-gold" href="https://www.youtube.com/@MainModeStudio" target="_blank" rel="noopener"><span class="roll"><span data-text="Follow on YouTube ↗">Follow on YouTube <span aria-hidden="true">↗</span></span></span></a>
       </div>
@@ -371,6 +391,9 @@
           <a href="https://www.linkedin.com/in/omer-faruk-incibas/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="mailto:farukincibas@gmail.com">Contact</a>
         </nav>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true" data-reveal>
+        <svg viewBox="0 0 1000 132" preserveAspectRatio="xMidYMid meet" focusable="false"><text x="0" y="118" textLength="1000" lengthAdjust="spacingAndGlyphs">MAIN MODE</text></svg>
       </div>
       <div class="footer-bottom">
         <span>&copy; 2026 Main Mode Studio</span>

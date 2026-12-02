@@ -91,6 +91,7 @@
           layer.appendChild(p);
         }
         document.body.appendChild(layer);
+        sound.play('/assets/sfx-blast.mp3', 0.45);
         setTimeout(function () { layer.remove(); }, 800);
       });
     });
@@ -150,6 +151,7 @@
       text.textContent = pick.querySelector('.hero-pick-text').textContent;
       voiceLabel.textContent = 'Hear ' + heroName;
       current = pick;
+      sound.play(pick.getAttribute('data-voice'), 0.8);
       if (!reduce) {
         spot.classList.remove('is-swapping');
         void spot.offsetWidth; // restart the entrance animation
@@ -286,13 +288,26 @@
     var copy = document.querySelector('[data-splash-copy]');
     if (!art || !copy) return;
     var queued = false;
+    var mx = 0, my = 0; // pointer offset over the splash, -1..1, eased below
+    var tx = 0, ty = 0;
+    var fine = window.matchMedia('(pointer: fine)').matches;
+    if (fine) {
+      document.querySelector('.splash').addEventListener('pointermove', function (ev) {
+        tx = ev.clientX / window.innerWidth * 2 - 1;
+        ty = ev.clientY / window.innerHeight * 2 - 1;
+        queue();
+      });
+    }
     var update = function () {
       queued = false;
       var y = window.scrollY;
       var h = window.innerHeight;
       if (y > h * 1.2) return;
+      mx += (tx - mx) * 0.12;
+      my += (ty - my) * 0.12;
+      if (Math.abs(tx - mx) > 0.002 || Math.abs(ty - my) > 0.002) queue();
       if (window.innerWidth > 720) {
-        art.style.transform = 'translate3d(0,' + (y * 0.28).toFixed(1) + 'px,0) scale(' + (1 + y / h * 0.06).toFixed(3) + ')';
+        art.style.transform = 'translate3d(' + (mx * -16).toFixed(1) + 'px,' + (y * 0.28 + my * -10).toFixed(1) + 'px,0) scale(' + (1.03 + y / h * 0.06).toFixed(3) + ')';
       } else {
         art.style.transform = '';
       }
@@ -306,10 +321,164 @@
     update();
   }
 
+  // Cinema: --p goes 0 → 1 while the section's sticky frame is pinned, growing the video to full screen.
+  function initCinema() {
+    var box = document.querySelector('[data-cinema]');
+    if (!box || reduce) return;
+    var queued = false;
+    var update = function () {
+      queued = false;
+      var r = box.getBoundingClientRect();
+      var run = r.height - window.innerHeight;
+      if (run <= 0) { box.style.setProperty('--p', '1'); return; }
+      var p = Math.max(0, Math.min(1, -r.top / (run * 0.7)));
+      p = 1 - Math.pow(1 - p, 2); // ease out
+      box.style.setProperty('--p', p.toFixed(4));
+    };
+    var queue = function () { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+  }
+
+  // Headings marked data-split open word by word from under a mask when they reach the screen.
+  function initSplit() {
+    if (reduce || !canObserve) return;
+    var heads = document.querySelectorAll('[data-split]');
+    if (!heads.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.3 });
+    heads.forEach(function (head) {
+      var n = 0;
+      var wrapText = function (node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+          if (child.nodeType === 3) {
+            var parts = child.textContent.split(/(\s+)/);
+            var frag = document.createDocumentFragment();
+            parts.forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+              var mask = document.createElement('span');
+              mask.className = 'w-mask';
+              var inner = document.createElement('span');
+              inner.className = 'w-in';
+              inner.style.setProperty('--wi', String(n++));
+              inner.textContent = part;
+              mask.appendChild(inner);
+              frag.appendChild(mask);
+            });
+            node.replaceChild(frag, child);
+          } else if (child.nodeType === 1 && child.tagName !== 'BR' && !child.hasAttribute('aria-hidden')) {
+            wrapText(child);
+          }
+        });
+      };
+      wrapText(head);
+      head.classList.add('split');
+      io.observe(head);
+    });
+  }
+
+  // Precise pointers only: a ring that trails the cursor and grows over anything clickable,
+  // and buttons that lean towards the cursor.
+  function initPointer() {
+    if (reduce || !window.matchMedia('(pointer: fine)').matches) return;
+    var ring = document.createElement('div');
+    ring.className = 'cursor-ring';
+    ring.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(ring);
+    var x = -100, y = -100, rx = -100, ry = -100, running = false;
+    var loop = function () {
+      rx += (x - rx) * 0.2;
+      ry += (y - ry) * 0.2;
+      ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+      if (Math.abs(x - rx) > 0.3 || Math.abs(y - ry) > 0.3) requestAnimationFrame(loop);
+      else running = false;
+    };
+    document.addEventListener('pointermove', function (ev) {
+      if (ev.pointerType !== 'mouse') return;
+      x = ev.clientX; y = ev.clientY;
+      ring.classList.add('is-on');
+      ring.classList.toggle('is-hover', !!ev.target.closest('a, button, [role="button"], label, video'));
+      if (!running) { running = true; requestAnimationFrame(loop); }
+    }, { passive: true });
+    document.addEventListener('pointerdown', function () { ring.classList.add('is-down'); });
+    document.addEventListener('pointerup', function () { ring.classList.remove('is-down'); });
+    document.documentElement.addEventListener('mouseleave', function () { ring.classList.remove('is-on'); });
+
+    document.querySelectorAll('.splash .button, .footer-lead .button, .voice-button, .game-index-go').forEach(function (el) {
+      el.setAttribute('data-magnetic', '');
+      var host = el.closest('.game-index-row') || el;
+      host.addEventListener('pointermove', function (ev) {
+        var r = el.getBoundingClientRect();
+        var dx = ev.clientX - (r.left + r.width / 2);
+        var dy = ev.clientY - (r.top + r.height / 2);
+        el.style.transform = 'translate3d(' + (dx * 0.22).toFixed(1) + 'px,' + (dy * 0.32).toFixed(1) + 'px,0)';
+      });
+      host.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+  }
+
+  // Sound: off until the visitor turns it on (remembered). When on, the spark burst plays the
+  // game's blast and picking a hero plays their voice line. "Hear <hero>" always works.
+  var sound = { on: false, play: function () {} };
+  function initSound() {
+    var btn = document.querySelector('[data-sound-toggle]');
+    if (!btn || !('Audio' in window)) return;
+    var label = btn.querySelector('[data-sound-label]');
+    var stored = null;
+    try { stored = localStorage.getItem('mm-sound'); } catch (e) {}
+    sound.play = function (src, volume) {
+      if (!sound.on || !src) return;
+      var a = new Audio(src);
+      a.volume = volume || 0.6;
+      var p = a.play();
+      if (p && p.catch) p.catch(function () {});
+    };
+    var set = function (on, announce) {
+      sound.on = on;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      label.textContent = on ? 'Sound on' : 'Sound off';
+      try { localStorage.setItem('mm-sound', on ? 'on' : 'off'); } catch (e) {}
+      if (on && announce) sound.play('/assets/sfx-blast.mp3', 0.35);
+    };
+    set(stored === 'on', false);
+    btn.hidden = false;
+    btn.addEventListener('click', function () { set(!sound.on, true); });
+  }
+
+  // Home nav: underline the link of the section that is on screen.
+  function initSpy() {
+    if (!canObserve) return;
+    var links = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[data-spy]'));
+    var map = [];
+    links.forEach(function (a) {
+      var target = document.querySelector(a.getAttribute('href'));
+      if (target) map.push({ a: a, el: target });
+    });
+    if (!map.length) return;
+    var visible = new Map();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { visible.set(en.target, en.isIntersecting ? en.intersectionRatio : 0); });
+      var best = null, bestRatio = 0;
+      map.forEach(function (m) { var r = visible.get(m.el) || 0; if (r > bestRatio) { bestRatio = r; best = m; } });
+      map.forEach(function (m) { m.a.classList.toggle('is-current', m === best); });
+    }, { rootMargin: '-35% 0px -50% 0px', threshold: [0, 0.01, 0.25, 0.5, 1] });
+    map.forEach(function (m) { io.observe(m.el); });
+  }
+
   initFuse();
   onReady(function () {
+    initSound();
+    initSpy();
     initHeader();
     initSplashScroll();
+    initCinema();
+    initSplit();
+    initPointer();
     initRail();
     initEmbers();
     initBurst();
