@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&amp;family=Inter:opsz,wght@14..32,400..700&amp;display=swap" />
-  <link rel="stylesheet" href="/assets/site.css?v=2026-12-02g" />
+  <link rel="stylesheet" href="/assets/site.css?v=2026-12-02h" />
   <link rel="preload" as="image" href="/assets/dynamitearena-keyart.webp" media="(min-width: 721px)" />
   <link rel="preload" as="image" href="/assets/dynamitearena-keyart-960.webp" media="(max-width: 720px)" />
   <meta property="og:type" content="website" />
@@ -19,7 +19,7 @@
   <meta property="og:description" content="Every game has a main mode. We build that one first." />
   <meta property="og:url" content="https://mainmodestudio.com/" />
   <meta property="og:image" content="https://mainmodestudio.com/assets/dynamitearena-feature.webp" />
-  <script src="/assets/home.js?v=2026-12-02g" defer></script>
+  <script src="/assets/home.js?v=2026-12-02h" defer></script>
   <!-- Short brand intro, once per browser session, never with reduced motion (see .intro in site.css) -->
   <script>try{if(!sessionStorage.getItem('mm-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-on');sessionStorage.setItem('mm-intro','1')}}catch(e){}</script>
 </head>
@@ -122,8 +122,9 @@
       <div class="cinema" data-cinema>
         <div class="cinema-sticky">
           <div class="cinema-frame">
-            <video muted loop playsinline preload="none" width="1280" height="720" poster="/assets/dynamitearena-loop-chain-720-poster.webp" aria-label="DynamiteArena gameplay: a chain of dynamite blasts sweeping across an icy arena" data-loop>
-              <source src="/assets/dynamitearena-loop-chain-720.webm" type="video/webm" />
+            <!-- Full HD on wide screens, 720p on phones and tablets -->
+            <video muted loop playsinline preload="none" width="1920" height="1080" poster="/assets/dynamitearena-loop-chain-1080-poster.webp" aria-label="DynamiteArena gameplay: a chain of dynamite blasts sweeping across an icy arena" data-loop>
+              <source src="/assets/dynamitearena-loop-chain-1080.mp4" type="video/mp4" media="(min-width: 1100px)" />
               <source src="/assets/dynamitearena-loop-chain-720.mp4" type="video/mp4" />
             </video>
             <div class="cinema-copy">

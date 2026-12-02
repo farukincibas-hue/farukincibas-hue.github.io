@@ -1271,24 +1271,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .footer-wordmark:hover text { fill: rgba(255, 201, 54, 0.95); stroke: rgba(255, 201, 54, 0); }
 
-/* Pointer polish, only with a precise pointer: a trailing ring and magnetic buttons */
-.cursor-ring {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 150;
-  width: 40px;
-  height: 40px;
-  margin: -20px 0 0 -20px;
-  border: 1.5px solid rgba(255, 255, 255, 0.55);
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0;
-  transition: width 0.3s var(--ease-out), height 0.3s var(--ease-out), margin 0.3s var(--ease-out), background-color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
-}
-.cursor-ring.is-on { opacity: 1; }
-.cursor-ring.is-hover { width: 64px; height: 64px; margin: -32px 0 0 -32px; border-color: rgba(255, 201, 54, 0.9); background: rgba(255, 201, 54, 0.12); }
-.cursor-ring.is-down { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+/* Pointer polish, only with a precise pointer: magnetic buttons */
 [data-magnetic] { transition: transform 0.5s var(--ease-out); }
 
 @keyframes art-in { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }

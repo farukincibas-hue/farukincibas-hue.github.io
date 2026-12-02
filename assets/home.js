@@ -382,33 +382,9 @@
     });
   }
 
-  // Precise pointers only: a ring that trails the cursor and grows over anything clickable,
-  // and buttons that lean towards the cursor.
+  // Precise pointers only: the main buttons lean towards the cursor.
   function initPointer() {
     if (reduce || !window.matchMedia('(pointer: fine)').matches) return;
-    var ring = document.createElement('div');
-    ring.className = 'cursor-ring';
-    ring.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(ring);
-    var x = -100, y = -100, rx = -100, ry = -100, running = false;
-    var loop = function () {
-      rx += (x - rx) * 0.2;
-      ry += (y - ry) * 0.2;
-      ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
-      if (Math.abs(x - rx) > 0.3 || Math.abs(y - ry) > 0.3) requestAnimationFrame(loop);
-      else running = false;
-    };
-    document.addEventListener('pointermove', function (ev) {
-      if (ev.pointerType !== 'mouse') return;
-      x = ev.clientX; y = ev.clientY;
-      ring.classList.add('is-on');
-      ring.classList.toggle('is-hover', !!ev.target.closest('a, button, [role="button"], label, video'));
-      if (!running) { running = true; requestAnimationFrame(loop); }
-    }, { passive: true });
-    document.addEventListener('pointerdown', function () { ring.classList.add('is-down'); });
-    document.addEventListener('pointerup', function () { ring.classList.remove('is-down'); });
-    document.documentElement.addEventListener('mouseleave', function () { ring.classList.remove('is-on'); });
-
     document.querySelectorAll('.splash .button, .footer-lead .button, .voice-button, .game-index-go').forEach(function (el) {
       el.setAttribute('data-magnetic', '');
       var host = el.closest('.game-index-row') || el;

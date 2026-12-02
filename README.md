@@ -108,12 +108,14 @@ links as the downloadable original. Use the wide variants instead of the phone o
 the product page, `.press-assets-wide` in the press kit. Take the shots from the game's Play
 store set so the site and the store match.
 
-The homepage loop is 4–6 seconds of real gameplay, muted, 1280×720, shown full screen by
-`.cinema` (`<slug>-loop-<name>-720.*`), cut from the game's own
-footage (DynamiteArena: the store-video takes in `Desktop/Google Ads/DynamiteArena/video_cekim_*`,
-whose `.log` files list every chain and super by time). Ship it as
-`<slug>-loop-<name>.webm` (VP9) and `.mp4` (H.264, `+faststart`), each under 1.5 MB, plus a
-`<slug>-loop-<name>-poster.webp` frame. `home.js` plays it only while it is on screen and never
+The homepage loop is 4–6 seconds of real gameplay, muted, shown full screen by `.cinema`. It is
+cut from the game's own footage (DynamiteArena: the store-video takes in
+`Desktop/Google Ads/DynamiteArena/video_cekim_*`, whose `.log` files list every chain and super by
+time) as two H.264 MP4s with `+faststart`: `<slug>-loop-<name>-1080.mp4` (1920×1080, x264 CRF 29,
+about 3 MB) for screens 1100px and wider, and `<slug>-loop-<name>-720.mp4` (1280×720, CRF 26, about
+2 MB) for the rest, plus a 1920×1080 `<slug>-loop-<name>-1080-poster.webp`. Don't squeeze the size
+further: gameplay full of blasts turns to mush below that quality (tested 2 Dec 2026). `home.js`
+starts loading the clip only when it scrolls into view, pauses it off screen and never plays it
 with reduced motion.
 
 ## Adding a DynamiteArena hero
