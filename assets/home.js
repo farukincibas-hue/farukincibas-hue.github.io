@@ -148,7 +148,8 @@
       ghost.textContent = heroName;
       name.textContent = heroName;
       text.textContent = pick.querySelector('.hero-pick-text').textContent;
-      voiceLabel.textContent = 'Hear ' + heroName;
+      // The label pattern comes from the page (data-label="Hear {name}" / "Dinle: {name}").
+      voiceLabel.textContent = (voiceBtn.getAttribute('data-label') || 'Hear {name}').replace('{name}', heroName);
       current = pick;
       if (!reduce) {
         spot.classList.remove('is-swapping');

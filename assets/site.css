@@ -179,6 +179,22 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: var(--ink);
 }
 .site-nav .nav-pill:hover { border-color: rgba(255, 255, 255, 0.5); }
+/* Language switch (EN/TR): a small pill at the end of the nav */
+.site-nav .lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.site-nav .lang-switch:hover { border-color: var(--gold); color: var(--gold); }
 /* Home: the link of the section on screen is underlined (home.js) */
 .site-nav a[data-spy] { position: relative; }
 .site-nav a[data-spy]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; border-radius: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--ease-out); }
@@ -1351,6 +1367,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .site-nav::-webkit-scrollbar { display: none; }
   .site-nav a { flex: 0 0 auto; }
   .site-nav .nav-pill { min-height: 0; padding: 12px 0; border: 0; }
+  /* Phones: the language switch sits beside the logo, always visible; YouTube stays in the hero and footer */
+  .site-header, .site-header.site-header-float { position: relative; }
+  .site-nav .lang-switch { position: absolute; top: 20px; right: 0; }
+  .site-nav .nav-pill { display: none; }
   .product-title img { width: 60px; height: 60px; border-radius: 16px; }
 }
 

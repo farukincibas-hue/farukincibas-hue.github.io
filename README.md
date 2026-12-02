@@ -143,6 +143,25 @@ both pages, picking one of the `.tint-*` classes:
 
 The rail scrolls, so nothing else changes.
 
+## Turkish version (/tr/)
+
+Every public page has a Turkish twin at the same path under `/tr/` (`/tr/`, `/tr/products/<slug>/`,
+`/tr/press/`). Legal pages stay English only.
+
+- A change to an English page's text or layout is made to its Turkish twin in the same commit.
+  Copy the English markup and translate the text; keep classes, ids, `data-*` hooks and asset paths.
+- In a Turkish page: `<html lang="tr">`, canonical and `og:url` on the `/tr/` address, `og:locale`
+  `tr_TR` (alternate `en_US`), internal links to `/tr/…`, and the nav's language switch pointing to
+  the English page (`EN`). English pages point to the Turkish one (`TR`).
+- Both pages carry the same three `hreflang` links (`en`, `tr`, `x-default` = English), and
+  `sitemap.xml` lists both with the same alternates.
+- Words come from the games' own Turkish store listings, so the site matches the store: the heroes
+  are Patlatıcı, Mıknatıs, Tuzakçı, Kalkanlı, Zıpzıp and Sakızcı; the campaign is "Macera". Hero
+  voice lines are the same English exclamations as in the game. The spotlight button's label comes
+  from `data-label` (`Hear {name}` / `Dinle: {name}`).
+- Adding a product: also add `tr/products/<slug>/index.html`, its row in the Turkish game index and
+  its pair in `sitemap.xml`.
+
 ## Search and sharing
 
 - `robots.txt` allows everything and points to `sitemap.xml`, which lists every public page. The
