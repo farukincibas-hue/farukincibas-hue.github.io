@@ -70,8 +70,11 @@ under `/dynamitearena-legal/`, served at the same kind of address. Their source 
 2. **Product page** — copy `products/wealthbound/index.html` to `products/<slug>/index.html` and
    update: `<title>`, description, `og:*`, canonical URL, `theme-color`, hero copy, tags, store
    buttons, screenshots, and the three feature points.
-3. **Homepage block** — in `index.html`, add an `<article class="game-feature">` to `#games`.
-   Alternate the image side with `game-feature-reverse`. Give it an `id` matching the slug.
+3. **Homepage block** — in `index.html`, add an `<article class="game-feature">` to `#games`,
+   inside its own `.world` band. Alternate the image side with `game-feature-reverse`. Give it an
+   `id` matching the slug. Add a row for it to the `.game-index` list at the top of `#games`
+   (number, icon, name, one-line description, link to that `id`), in the same order as the
+   bands, and give the row a `.game-index-<name>` class with the game's accent colour.
 4. **Stages** — move the game's token in `.stage-list` (On paper → Prototype → Closed test →
    Live) whenever its stage changes. Each game appears in exactly one stage.
 5. **Footer** — add a `.footer-product` block (product link + its store and legal links) to the

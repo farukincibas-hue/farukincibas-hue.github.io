@@ -885,18 +885,63 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    Each game on the home page sits in a full-width .world band with its own light and accent.
    A band fades in from and out to the page navy, so bands can follow each other in any order. */
 .games-head { padding-top: clamp(80px, 10vw, 150px); }
-.games-head .section-head {
+.games-intro { margin-bottom: clamp(28px, 3.5vw, 48px); }
+.games-intro .section-title { font-size: clamp(3.25rem, 7.6vw, 7.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.92; }
+/* Game index: one row per game, linking down to its world. Hover lights the row in that game's colour. */
+.game-index { border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.game-index-row {
+  --row-accent: var(--gold);
+  --row-glow: rgba(255, 201, 54, 0.12);
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
-  align-items: end;
-  gap: 20px 64px;
-  margin-bottom: 0;
-  padding-bottom: 32px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  grid-template-columns: 3rem 56px minmax(0, 1fr) minmax(0, 1.1fr) 48px;
+  grid-template-areas: "num icon name meta go";
+  align-items: center;
+  gap: 8px 28px;
+  padding: 24px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  color: inherit;
+  text-decoration: none;
+  transition: padding 0.5s var(--ease-out);
 }
-.games-head .section-title { font-size: clamp(3.25rem, 8.4vw, 8.5rem); letter-spacing: -0.045em; line-height: 0.9; }
-.games-head .section-head > p { color: var(--text-soft); font-size: 1.1875rem; }
-.games-count { display: inline-block; margin-left: 0.12em; color: var(--gold); font-size: 0.32em; letter-spacing: 0; vertical-align: top; }
+.game-index-row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, var(--row-glow), rgba(7, 19, 33, 0) 75%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.game-index-dynamite { --row-accent: #ffb238; --row-glow: rgba(255, 122, 26, 0.16); }
+.game-index-wealth { --row-accent: #3ddc93; --row-glow: rgba(46, 204, 130, 0.14); }
+.game-index-num { grid-area: num; color: var(--muted-2); font-family: var(--display); font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.08em; }
+.game-index-row img { grid-area: icon; width: 56px; height: 56px; border-radius: 15px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); transition: transform 0.5s var(--ease-out); }
+.game-index-name { grid-area: name; color: var(--ink); font-family: var(--display); font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; transition: color 0.3s ease; }
+.game-index-meta { grid-area: meta; color: var(--muted); font-size: 1.0625rem; line-height: 1.45; }
+.game-index-go {
+  grid-area: go;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  color: var(--ink);
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.5s var(--ease-out);
+}
+.game-index-row:hover,
+.game-index-row:focus-visible { padding-left: 24px; }
+.game-index-row:hover::before,
+.game-index-row:focus-visible::before { opacity: 1; }
+.game-index-row:hover img,
+.game-index-row:focus-visible img { transform: rotate(-6deg) scale(1.08); }
+.game-index-row:hover .game-index-name,
+.game-index-row:focus-visible .game-index-name { color: var(--row-accent); }
+.game-index-row:hover .game-index-go,
+.game-index-row:focus-visible .game-index-go { border-color: transparent; background: var(--row-accent); color: var(--bg); transform: translateY(4px); }
 .world { position: relative; padding: clamp(72px, 9vw, 140px) 0; --accent: var(--gold); }
 .games-head + .world { padding-top: clamp(56px, 7vw, 104px); }
 .world-dynamite {
@@ -1150,7 +1195,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .splash-embers { inset: 0; }
   .splash-foot { order: 3; padding-top: 8px; }
   .br-wide { display: none; }
-  .games-head .section-head { grid-template-columns: minmax(0, 1fr); }
+  .game-index-row { grid-template-columns: 48px minmax(0, 1fr) 40px; grid-template-areas: "icon name go" "icon meta go"; gap: 4px 16px; padding: 20px 0; }
+  .game-index-row:hover, .game-index-row:focus-visible { padding-left: 0; }
+  .game-index-num { display: none; }
+  .game-index-row img { width: 48px; height: 48px; border-radius: 13px; }
+  .game-index-meta { font-size: 0.9375rem; }
+  .game-index-go { width: 40px; height: 40px; }
   .spotlight { flex-direction: column; align-items: stretch; margin-top: 120px; }
   .spotlight-img { position: relative; right: auto; align-self: center; width: auto; height: 340px; margin-top: -110px; }
   .spotlight-ghost { right: auto; left: -0.04em; top: 0; bottom: auto; }
@@ -1167,7 +1217,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .fuse-spark { display: none; }
   .splash-art picture, .splash-copy > *, .splash-foot, .marquee-track, .scroll-cue i::after { animation: none; }
   .spotlight-img, .spotlight.is-swapping .spotlight-img, .spotlight.is-swapping .spotlight-copy { animation: none; }
-  .roll > span, .hero-pick, .hero-card .hero-pick img, .freedom-fill, .stage-track.is-in span { transition: none; }
+  .roll > span, .hero-pick, .hero-card .hero-pick img, .freedom-fill, .stage-track.is-in span, .game-index-row, .game-index-row img, .game-index-go { transition: none; }
+  .game-index-row:hover img, .game-index-row:hover .game-index-go { transform: none; }
   .hero-pick:hover { transform: none; }
   .hero-card .hero-pick:hover img { transform: translateX(-50%); }
   .button:hover .roll > span { transform: none; }

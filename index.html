@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&amp;family=Inter:opsz,wght@14..32,400..700&amp;display=swap" />
-  <link rel="stylesheet" href="/assets/site.css?v=2026-12-02c" />
+  <link rel="stylesheet" href="/assets/site.css?v=2026-12-02d" />
   <link rel="preload" as="image" href="/assets/dynamitearena-keyart.webp" media="(min-width: 721px)" />
   <link rel="preload" as="image" href="/assets/dynamitearena-keyart-960.webp" media="(max-width: 720px)" />
   <meta property="og:type" content="website" />
@@ -19,7 +19,7 @@
   <meta property="og:description" content="Every game has a main mode. We build that one first." />
   <meta property="og:url" content="https://mainmodestudio.com/" />
   <meta property="og:image" content="https://mainmodestudio.com/assets/dynamitearena-feature.webp" />
-  <script src="/assets/home.js?v=2026-12-02c" defer></script>
+  <script src="/assets/home.js?v=2026-12-02d" defer></script>
 </head>
 <body class="home">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -81,13 +81,31 @@
 
     <section id="games" aria-labelledby="games-title">
       <div class="wrap games-head">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="eyebrow">The catalog</p>
-            <h2 class="section-title" id="games-title">The games<span class="games-count" aria-hidden="true">(2)</span></h2>
-          </div>
-          <p>One release at a time, each with its own world, its own rules and its own page.</p>
+        <div class="games-intro" data-reveal>
+          <p class="eyebrow">The catalog</p>
+          <h2 class="section-title" id="games-title">The games</h2>
         </div>
+        <!-- One row per game, in the same order as the .world bands below (README). -->
+        <ol class="game-index" aria-label="Games in the catalog" data-reveal-group>
+          <li>
+            <a class="game-index-row game-index-dynamite" href="#dynamitearena">
+              <span class="game-index-num" aria-hidden="true">01</span>
+              <img src="/assets/dynamitearena-icon.webp" alt="" width="56" height="56" />
+              <span class="game-index-name">DynamiteArena</span>
+              <span class="game-index-meta">3D dynamite battler · Online four-player and a 40-level campaign</span>
+              <span class="game-index-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12M4 10l5 5 5-5"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="game-index-row game-index-wealth" href="#wealthbound">
+              <span class="game-index-num" aria-hidden="true">02</span>
+              <img src="/assets/wealthbound-icon.webp" alt="" width="56" height="56" />
+              <span class="game-index-name">Wealthbound</span>
+              <span class="game-index-meta">Money board game · Race a rival to financial freedom</span>
+              <span class="game-index-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12M4 10l5 5 5-5"/></svg></span>
+            </a>
+          </li>
+        </ol>
       </div>
 
       <!-- One .world band per game: its own light and accent (README). -->
