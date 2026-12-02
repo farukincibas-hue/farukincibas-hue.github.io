@@ -10,8 +10,8 @@
   <link rel="icon" type="image/png" href="/main-mode-studio-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Inter:wght@400;600;700&amp;display=swap" />
-  <link rel="stylesheet" href="/assets/site.css?v=2026-12-02" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&amp;family=Inter:opsz,wght@14..32,400..700&amp;display=swap" />
+  <link rel="stylesheet" href="/assets/site.css?v=2026-12-02b" />
   <link rel="preload" as="image" href="/assets/dynamitearena-keyart.webp" media="(min-width: 721px)" />
   <link rel="preload" as="image" href="/assets/dynamitearena-keyart-960.webp" media="(max-width: 720px)" />
   <meta property="og:type" content="website" />
@@ -19,12 +19,12 @@
   <meta property="og:description" content="Every game has a main mode. We build that one first." />
   <meta property="og:url" content="https://mainmodestudio.com/" />
   <meta property="og:image" content="https://mainmodestudio.com/assets/dynamitearena-feature.webp" />
-  <script src="/assets/home.js?v=2026-12-02" defer></script>
+  <script src="/assets/home.js?v=2026-12-02b" defer></script>
 </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <header class="site-header">
+  <header class="site-header site-header-float" data-float-header>
     <a class="brand" href="/" aria-label="Main Mode Studio home">
       <img src="/main-mode-studio-logo.png" alt="" width="40" height="40" />
       <span>Main Mode Studio</span>
@@ -41,35 +41,50 @@
   <main id="main-content">
     <!-- Hero art belongs to the flagship of the moment (README). The art is decorative: the heading carries the message. -->
     <section class="splash" aria-labelledby="hero-title">
-      <picture class="splash-art">
-        <source media="(max-width: 720px)" srcset="/assets/dynamitearena-keyart-960.webp" />
-        <img src="/assets/dynamitearena-keyart.webp" alt="" width="1536" height="1024" fetchpriority="high" />
-      </picture>
+      <div class="splash-art" data-splash-art>
+        <picture>
+          <source media="(max-width: 720px)" srcset="/assets/dynamitearena-keyart-960.webp" />
+          <img src="/assets/dynamitearena-keyart.webp" alt="" width="1536" height="1024" fetchpriority="high" />
+        </picture>
+      </div>
       <div class="splash-embers" aria-hidden="true" data-embers></div>
-      <div class="splash-inner">
-        <p class="hero-kicker"><span>Independent game studio</span><span class="dot" aria-hidden="true"></span><span>Türkiye</span></p>
-        <h1 id="hero-title">Every game has a <span class="fuse-word">main mode.<svg class="fuse" viewBox="0 0 400 24" aria-hidden="true" focusable="false"><path id="fuse-path" class="fuse-track" pathLength="100" d="M4 14 C 90 4, 180 24, 270 12 S 380 6, 396 13" /><path class="fuse-burn" pathLength="100" d="M4 14 C 90 4, 180 24, 270 12 S 380 6, 396 13"><animate attributeName="stroke-dashoffset" values="0;-100" dur="7s" repeatCount="indefinite" /></path><circle class="fuse-spark" r="6"><animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#fuse-path" /></animateMotion></circle></svg></span></h1>
-        <p class="splash-lead">The one people return to once the novelty wears off. That is the only mode worth building, so it is the one we start from.</p>
-        <div class="button-row">
-          <a class="button button-gold" href="#games" data-burst><span class="roll"><span data-text="See the games ↓">See the games <span aria-hidden="true">↓</span></span></span></a>
-          <a class="button" href="https://www.youtube.com/@MainModeStudio" target="_blank" rel="noopener"><span class="roll"><span data-text="Follow on YouTube ↗">Follow on YouTube <span aria-hidden="true">↗</span></span></span></a>
+      <div class="splash-inner" data-splash-copy>
+        <div class="splash-copy">
+          <p class="hero-kicker"><span>Independent game studio</span><span class="dot" aria-hidden="true"></span><span>Türkiye</span></p>
+          <h1 id="hero-title">Every game has<br class="br-wide" /> a <span class="fuse-word">main mode.<svg class="fuse" viewBox="0 0 400 24" aria-hidden="true" focusable="false"><path id="fuse-path" class="fuse-track" pathLength="100" d="M4 14 C 90 4, 180 24, 270 12 S 380 6, 396 13" /><path class="fuse-burn" pathLength="100" d="M4 14 C 90 4, 180 24, 270 12 S 380 6, 396 13"><animate attributeName="stroke-dashoffset" values="0;-100" dur="7s" repeatCount="indefinite" /></path><circle class="fuse-spark" r="6"><animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#fuse-path" /></animateMotion></circle></svg></span></h1>
+          <p class="splash-lead">The one people return to once the novelty wears off. That is the only mode worth building, so it is the one we start from.</p>
+          <div class="button-row">
+            <a class="button button-gold" href="#games" data-burst><span class="roll"><span data-text="See the games ↓">See the games <span aria-hidden="true">↓</span></span></span></a>
+            <a class="button" href="https://www.youtube.com/@MainModeStudio" target="_blank" rel="noopener"><span class="roll"><span data-text="Follow on YouTube ↗">Follow on YouTube <span aria-hidden="true">↗</span></span></span></a>
+          </div>
         </div>
       </div>
-      <!-- Facts only (README: numbers are facts, never estimates). -->
-      <ul class="proof-strip" aria-label="At a glance">
-        <li><img src="/assets/dynamitearena-icon.webp" alt="" width="44" height="44" /><span><strong>DynamiteArena</strong><small>Free on Google Play · 10 languages</small></span></li>
-        <li><img src="/assets/wealthbound-icon.webp" alt="" width="44" height="44" /><span><strong>Wealthbound</strong><small>Free on Google Play · 6 languages</small></span></li>
-        <li><span class="proof-num">40</span><small>campaign levels in DynamiteArena, playable offline</small></li>
-        <li><span class="proof-num proof-num-teal">0</span><small>paywalls: every game can be finished without paying</small></li>
-      </ul>
+      <div class="splash-foot">
+        <!-- Facts only (README: numbers are facts, never estimates). -->
+        <ul class="proof-strip" aria-label="At a glance">
+          <li><img src="/assets/dynamitearena-icon.webp" alt="" width="46" height="46" /><span><strong>DynamiteArena</strong><small>Free on Google Play · 10 languages</small></span></li>
+          <li><img src="/assets/wealthbound-icon.webp" alt="" width="46" height="46" /><span><strong>Wealthbound</strong><small>Free on Google Play · 6 languages</small></span></li>
+          <li><span class="proof-num">40</span><small>campaign levels in DynamiteArena, playable offline</small></li>
+          <li><span class="proof-num proof-num-teal">0</span><small>paywalls: every game can be finished without paying</small></li>
+        </ul>
+        <a class="scroll-cue" href="#games"><i aria-hidden="true"></i>Scroll</a>
+      </div>
     </section>
+
+    <!-- Decorative: the same words appear as real text in the sections below. -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Throw</span><b>✦</b><span>Bounce</span><b>✦</b><span>Chain</span><b>✦</b><span>Outrun your expenses</span><b>✦</b><span>Build your freedom</span><b>✦</b><span>Main mode first</span><b>✦</b>
+        <span>Throw</span><b>✦</b><span>Bounce</span><b>✦</b><span>Chain</span><b>✦</b><span>Outrun your expenses</span><b>✦</b><span>Build your freedom</span><b>✦</b><span>Main mode first</span><b>✦</b>
+      </div>
+    </div>
 
     <section id="games" aria-labelledby="games-title">
       <div class="wrap games-head">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">The catalog</p>
-            <h2 class="section-title" id="games-title">The games</h2>
+            <h2 class="section-title" id="games-title">The games<span class="games-count" aria-hidden="true">(2)</span></h2>
           </div>
           <p>One release at a time, each with its own world, its own rules and its own page.</p>
         </div>
@@ -89,7 +104,7 @@
                   <span class="device-tag">Real gameplay</span>
                 </div>
                 <div class="device device-side"><img src="/assets/dynamitearena-shot-giant-dynamite.webp" alt="Blaster's Giant dynamite blasting a cross of fire through the crates" width="1280" height="720" loading="lazy" /></div>
-                <img class="device-cutout" src="/assets/dynamitearena-hero-blaster.webp" alt="" width="480" height="360" loading="lazy" />
+                <img class="device-cutout" src="/assets/dynamitearena-hero-blaster-full.webp" alt="" width="768" height="1152" loading="lazy" />
               </div>
             </div>
             <div data-reveal>
@@ -130,7 +145,7 @@
             <!-- The spotlight shows the pressed card; home.js copies the card's image, name, text, tint and voice into it. -->
             <div class="spotlight tint-gold" data-spotlight>
               <div class="spotlight-clip" aria-hidden="true"><p class="spotlight-ghost" data-spot-ghost>Blaster</p></div>
-              <img class="spotlight-img" src="/assets/dynamitearena-hero-blaster.webp" alt="" width="480" height="360" loading="lazy" data-spot-img />
+              <img class="spotlight-img" src="/assets/dynamitearena-hero-blaster-full.webp" alt="" width="768" height="1152" loading="lazy" data-spot-img />
               <div class="spotlight-copy" aria-live="polite">
                 <p class="eyebrow">Hero</p>
                 <p class="spotlight-name" data-spot-name>Blaster</p>
@@ -144,12 +159,12 @@
             </div>
             <!-- One <li> per hero, tinted with one of the .tint-* classes, with the hero's pick line from the game as data-voice. A new hero is one more <li>: the rail scrolls, so the section never grows. -->
             <ul class="hero-rail hero-rail-pick" aria-labelledby="heroes-title" data-hero-rail>
-              <li class="hero-card hero-card-pick tint-gold"><button class="hero-pick" type="button" aria-pressed="true" data-voice="/assets/dynamitearena-voice-blaster.mp3"><img src="/assets/dynamitearena-hero-blaster.webp" alt="" width="480" height="360" loading="lazy" /><span class="hero-pick-name">Blaster</span><span class="hero-pick-text">Giant dynamite that blasts straight through crates.</span></button></li>
-              <li class="hero-card hero-card-pick tint-blue"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-magnet.mp3"><img src="/assets/dynamitearena-hero-magnet.webp" alt="" width="480" height="360" loading="lazy" /><span class="hero-pick-name">Magnet</span><span class="hero-pick-text">Dynamite that chases down an enemy.</span></button></li>
-              <li class="hero-card hero-card-pick tint-green"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-trapper.mp3"><img src="/assets/dynamitearena-hero-trapper.webp" alt="" width="480" height="360" loading="lazy" /><span class="hero-pick-name">Trapper</span><span class="hero-pick-text">Plants a mine that waits for someone to come close.</span></button></li>
-              <li class="hero-card hero-card-pick tint-purple"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-guard.mp3"><img src="/assets/dynamitearena-hero-guard.webp" alt="" width="480" height="360" loading="lazy" /><span class="hero-pick-name">Guard</span><span class="hero-pick-text">Raises a shield that blocks a hit.</span></button></li>
-              <li class="hero-card hero-card-pick tint-teal"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-hopper.mp3"><img src="/assets/dynamitearena-hero-hopper.webp" alt="" width="480" height="360" loading="lazy" /><span class="hero-pick-name">Hopper</span><span class="hero-pick-text">Springs out of danger.</span></button></li>
-              <li class="hero-card hero-card-pick tint-pink"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-sticky.mp3"><img src="/assets/dynamitearena-hero-sticky.webp" alt="" width="480" height="360" loading="lazy" /><span class="hero-pick-name">Sticky</span><span class="hero-pick-text">Gum that slows enemies down.</span></button></li>
+              <li class="hero-card hero-card-pick tint-gold"><button class="hero-pick" type="button" aria-pressed="true" data-voice="/assets/dynamitearena-voice-blaster.mp3"><img src="/assets/dynamitearena-hero-blaster-full.webp" alt="" width="768" height="1152" loading="lazy" /><span class="hero-pick-name">Blaster</span><span class="hero-pick-text">Giant dynamite that blasts straight through crates.</span></button></li>
+              <li class="hero-card hero-card-pick tint-blue"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-magnet.mp3"><img src="/assets/dynamitearena-hero-magnet-full.webp" alt="" width="768" height="1152" loading="lazy" /><span class="hero-pick-name">Magnet</span><span class="hero-pick-text">Dynamite that chases down an enemy.</span></button></li>
+              <li class="hero-card hero-card-pick tint-green"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-trapper.mp3"><img src="/assets/dynamitearena-hero-trapper-full.webp" alt="" width="768" height="1152" loading="lazy" /><span class="hero-pick-name">Trapper</span><span class="hero-pick-text">Plants a mine that waits for someone to come close.</span></button></li>
+              <li class="hero-card hero-card-pick tint-purple"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-guard.mp3"><img src="/assets/dynamitearena-hero-guard-full.webp" alt="" width="768" height="1152" loading="lazy" /><span class="hero-pick-name">Guard</span><span class="hero-pick-text">Raises a shield that blocks a hit.</span></button></li>
+              <li class="hero-card hero-card-pick tint-teal"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-hopper.mp3"><img src="/assets/dynamitearena-hero-hopper-full.webp" alt="" width="768" height="1152" loading="lazy" /><span class="hero-pick-name">Hopper</span><span class="hero-pick-text">Springs out of danger.</span></button></li>
+              <li class="hero-card hero-card-pick tint-pink"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-sticky.mp3"><img src="/assets/dynamitearena-hero-sticky-full.webp" alt="" width="768" height="1152" loading="lazy" /><span class="hero-pick-name">Sticky</span><span class="hero-pick-text">Gum that slows enemies down.</span></button></li>
             </ul>
           </div>
         </div>
@@ -205,7 +220,7 @@
     <section class="section section-band" aria-labelledby="stages-title">
       <div class="wrap">
         <p class="eyebrow">Where things stand</p>
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <h2 class="section-title" id="stages-title">From paper to your phone</h2>
           <p>Every game moves through the same four stages. This is where each one is today.</p>
         </div>
@@ -238,7 +253,7 @@
 
     <section class="section" aria-labelledby="principles-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Principles</p>
             <h2 class="section-title" id="principles-title">How the studio works</h2>
@@ -276,7 +291,7 @@
 
     <section class="section section-band" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Questions</p>
             <h2 class="section-title" id="faq-title">Good to know</h2>

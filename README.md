@@ -38,8 +38,9 @@ under `/dynamitearena-legal/`, served at the same kind of address. Their source 
   catalog passes three games, turn the homepage blocks into cards instead of adding a fourth.
 - Lists that grow sit in a fixed-size container, so adding an item never changes the page:
   the hero roster is a scrolling rail, and each game appears exactly once in the stage list.
-- All pages link the same `/assets/site.css` and the same Google Fonts line (Bricolage
-  Grotesque 700/800, Inter 400/600/700). Never add a `<style>` block or a `style=""` attribute;
+- All pages link the same `/assets/site.css` and the same Google Fonts line: Archivo (variable,
+  width 100–125, weight 600–900) for headings, set at 108% width by `body { font-stretch }`, and
+  Inter (variable, optical size 14–32, weight 400–700) for text. Never add a `<style>` block or a `style=""` attribute;
   add a reusable class to the stylesheet instead.
 - On the homepage each game's `.game-feature` sits in its own full-width `.world` band
   (`.world-dynamite`, `.world-wealth`): its own background light and `--accent`. A band fades in
@@ -105,7 +106,9 @@ with reduced motion.
 
 ## Adding a DynamiteArena hero
 
-Export the portrait to `assets/dynamitearena-hero-<name>.webp` (480×360, transparent) and the
+Export the hero's full-body store render from the game repo
+(`docs/concept/store_listing/hero_<hero>.png`, 1024×1536, transparent) to
+`assets/dynamitearena-hero-<name>-full.webp` at 768×1152, which both pages use. Then copy the
 hero's menu pick line from the game (`assets/audio/voices/<hero>_pick_1.wav` in the game repo)
 to `assets/dynamitearena-voice-<name>.mp3` (mono, 64 kbps). Then add one `<li>` to the rail in
 both pages, picking one of the `.tint-*` classes:
@@ -113,7 +116,8 @@ both pages, picking one of the `.tint-*` classes:
 - `index.html`: copy one `<li class="hero-card hero-card-pick tint-…">` with its
   `<button class="hero-pick" data-voice="…">`. Pressing it moves the hero into the spotlight
   above the rail; the spotlight's own "Hear" button plays the voice line.
-- `products/dynamitearena/index.html`: copy one plain `<li class="hero-card tint-…">`.
+- `products/dynamitearena/index.html`: copy one plain `<li class="hero-card tint-…">` with the
+  `-full.webp` image; the card crops it to head and shoulders.
 
 The rail scrolls, so nothing else changes.
 

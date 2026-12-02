@@ -194,6 +194,8 @@
     };
     el.textContent = String(from);
     requestAnimationFrame(tick);
+    // Background tabs throttle animation frames: always land on the real number.
+    setTimeout(function () { el.textContent = String(to); }, dur + 400);
   }
 
   // Sections slide in once as they reach the screen; groups stagger their children.
@@ -267,8 +269,47 @@
     update();
   }
 
+  // The header floats over the splash and turns into a frosted bar once the page scrolls.
+  function initHeader() {
+    var header = document.querySelector('[data-float-header]');
+    if (!header) return;
+    var update = function () { header.classList.toggle('is-scrolled', window.scrollY > 24); };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
+  // Leaving the splash: the art drifts slower than the page and the copy fades up and out,
+  // so the hero hands over to the next section instead of just scrolling away.
+  function initSplashScroll() {
+    if (reduce) return;
+    var art = document.querySelector('[data-splash-art] img');
+    var copy = document.querySelector('[data-splash-copy]');
+    if (!art || !copy) return;
+    var queued = false;
+    var update = function () {
+      queued = false;
+      var y = window.scrollY;
+      var h = window.innerHeight;
+      if (y > h * 1.2) return;
+      if (window.innerWidth > 720) {
+        art.style.transform = 'translate3d(0,' + (y * 0.28).toFixed(1) + 'px,0) scale(' + (1 + y / h * 0.06).toFixed(3) + ')';
+      } else {
+        art.style.transform = '';
+      }
+      var k = Math.min(1, y / (h * 0.6));
+      copy.style.opacity = String(1 - k * 0.9);
+      copy.style.transform = 'translate3d(0,' + (-y * 0.12).toFixed(1) + 'px,0)';
+    };
+    var queue = function () { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+  }
+
   initFuse();
   onReady(function () {
+    initHeader();
+    initSplashScroll();
     initRail();
     initEmbers();
     initBurst();
