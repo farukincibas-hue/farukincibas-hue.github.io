@@ -18,6 +18,8 @@ assets/<product>-voice-*.mp3  Hero voice lines copied from the game (see "Adding
 products/<slug>/index.html  One page per released product
 press/index.html            Press kit: studio facts, game factsheets, downloadable images
 app-ads.txt                 AdMob verification — do not rename or move
+googlead7d1987f472b081.html Google Search Console ownership check — do not rename, move or delete
+robots.txt, sitemap.xml     Crawling rules and the list of public pages (see "Search and sharing")
 main-mode-studio-logo.png   Brand mark used in header, footer and favicon
 .nojekyll                   Serve files as-is, no Jekyll processing
 ```
