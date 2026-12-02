@@ -397,7 +397,7 @@
     map.forEach(function (m) { io.observe(m.el); });
   }
 
-  // The footer MAIN MODE fills with gold from left to right as the page scrolls to its end.
+  // The footer MAIN MODE fills with gold from left to right when it comes into view.
   // Without this (no script, reduced motion) the CSS shows it fully gold.
   function initWordmark() {
     var svg = document.querySelector('.footer-wordmark svg');
@@ -416,25 +416,32 @@
     defs.appendChild(grad);
     svg.insertBefore(defs, svg.firstChild);
     text.setAttribute('fill', 'url(#wordmark-fill)');
-    var queued = false;
-    var update = function () {
-      queued = false;
-      var r = svg.getBoundingClientRect();
-      var vh = window.innerHeight;
-      // 0 when the word comes up from the bottom edge, 1 when the page reaches its end.
-      var left = Math.max(1, document.documentElement.scrollHeight - window.scrollY - vh);
-      var p = (vh - r.top) / (vh - r.top + left);
-      p = Math.max(0, Math.min(1, p));
+    var set = function (p) {
       var edge = p * 1.1 - 0.05; // a short soft edge, fully gold at the end
       stops[0].setAttribute('offset', '0');
       stops[1].setAttribute('offset', Math.max(0, edge - 0.04).toFixed(4));
       stops[2].setAttribute('offset', Math.max(0, edge + 0.04).toFixed(4));
       stops[3].setAttribute('offset', '1');
     };
-    var queue = function () { if (!queued) { queued = true; requestAnimationFrame(update); } };
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    update();
+    set(0);
+    // The word sits at the very bottom of the page, so it is on screen only for the last bit of
+    // scrolling: a fill tied to scroll is over in one flick. It burns in over time instead,
+    // once most of the word is on screen, and stays gold.
+    var burn = function () {
+      var t0 = null;
+      var step = function (t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / 2200);
+        set(1 - Math.pow(1 - k, 2)); // ease out
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    if (!canObserve) { set(1); return; }
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { io.disconnect(); burn(); }
+    }, { threshold: 0.6 });
+    io.observe(svg);
   }
 
   initFuse();
