@@ -56,7 +56,8 @@ under `/dynamitearena-legal/`, served at the same kind of address. Their source 
     and drifts slower than the page;
   - `.cinema`: the 720p gameplay loop grows from a card to full screen while its tall section
     scrolls past (`--p` 0→1); `data-split` headings open word by word;
-  - with a mouse only: a ring trails the cursor and the main buttons lean towards it;
+  - the nav underlines the link of the section on screen; with a mouse only, the main buttons
+    lean towards the cursor;
   - the footer ends on an SVG "MAIN MODE" wordmark that always fits the container width.
 - Breakpoints live only in `site.css`: 940px (two columns stack), 720px (three columns stack),
   560px (phone).

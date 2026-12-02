@@ -91,7 +91,6 @@
           layer.appendChild(p);
         }
         document.body.appendChild(layer);
-        sound.play('/assets/sfx-blast.mp3', 0.45);
         setTimeout(function () { layer.remove(); }, 800);
       });
     });
@@ -151,7 +150,6 @@
       text.textContent = pick.querySelector('.hero-pick-text').textContent;
       voiceLabel.textContent = 'Hear ' + heroName;
       current = pick;
-      sound.play(pick.getAttribute('data-voice'), 0.8);
       if (!reduce) {
         spot.classList.remove('is-swapping');
         void spot.offsetWidth; // restart the entrance animation
@@ -398,34 +396,6 @@
     });
   }
 
-  // Sound: off until the visitor turns it on (remembered). When on, the spark burst plays the
-  // game's blast and picking a hero plays their voice line. "Hear <hero>" always works.
-  var sound = { on: false, play: function () {} };
-  function initSound() {
-    var btn = document.querySelector('[data-sound-toggle]');
-    if (!btn || !('Audio' in window)) return;
-    var label = btn.querySelector('[data-sound-label]');
-    var stored = null;
-    try { stored = localStorage.getItem('mm-sound'); } catch (e) {}
-    sound.play = function (src, volume) {
-      if (!sound.on || !src) return;
-      var a = new Audio(src);
-      a.volume = volume || 0.6;
-      var p = a.play();
-      if (p && p.catch) p.catch(function () {});
-    };
-    var set = function (on, announce) {
-      sound.on = on;
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      label.textContent = on ? 'Sound on' : 'Sound off';
-      try { localStorage.setItem('mm-sound', on ? 'on' : 'off'); } catch (e) {}
-      if (on && announce) sound.play('/assets/sfx-blast.mp3', 0.35);
-    };
-    set(stored === 'on', false);
-    btn.hidden = false;
-    btn.addEventListener('click', function () { set(!sound.on, true); });
-  }
-
   // Home nav: underline the link of the section that is on screen.
   function initSpy() {
     if (!canObserve) return;
@@ -448,7 +418,6 @@
 
   initFuse();
   onReady(function () {
-    initSound();
     initSpy();
     initHeader();
     initSplashScroll();
