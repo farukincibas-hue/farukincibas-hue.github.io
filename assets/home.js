@@ -397,6 +397,46 @@
     map.forEach(function (m) { io.observe(m.el); });
   }
 
+  // The footer MAIN MODE fills with gold from left to right as the page scrolls to its end.
+  // Without this (no script, reduced motion) the CSS shows it fully gold.
+  function initWordmark() {
+    var svg = document.querySelector('.footer-wordmark svg');
+    if (!svg || reduce) return;
+    var text = svg.querySelector('text');
+    var ns = 'http://www.w3.org/2000/svg';
+    var defs = document.createElementNS(ns, 'defs');
+    var grad = document.createElementNS(ns, 'linearGradient');
+    grad.id = 'wordmark-fill';
+    var stops = ['rgba(255, 201, 54, 0.95)', 'rgba(255, 201, 54, 0.95)', 'rgba(255, 201, 54, 0)', 'rgba(255, 201, 54, 0)'].map(function (c) {
+      var s = document.createElementNS(ns, 'stop');
+      s.setAttribute('stop-color', c);
+      grad.appendChild(s);
+      return s;
+    });
+    defs.appendChild(grad);
+    svg.insertBefore(defs, svg.firstChild);
+    text.setAttribute('fill', 'url(#wordmark-fill)');
+    var queued = false;
+    var update = function () {
+      queued = false;
+      var r = svg.getBoundingClientRect();
+      var vh = window.innerHeight;
+      // 0 when the word comes up from the bottom edge, 1 when the page reaches its end.
+      var left = Math.max(1, document.documentElement.scrollHeight - window.scrollY - vh);
+      var p = (vh - r.top) / (vh - r.top + left);
+      p = Math.max(0, Math.min(1, p));
+      var edge = p * 1.1 - 0.05; // a short soft edge, fully gold at the end
+      stops[0].setAttribute('offset', '0');
+      stops[1].setAttribute('offset', Math.max(0, edge - 0.04).toFixed(4));
+      stops[2].setAttribute('offset', Math.max(0, edge + 0.04).toFixed(4));
+      stops[3].setAttribute('offset', '1');
+    };
+    var queue = function () { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+  }
+
   initFuse();
   onReady(function () {
     initSpy();
@@ -411,5 +451,6 @@
     initSpotlight();
     initReveal();
     initLitWords();
+    initWordmark();
   });
 })();

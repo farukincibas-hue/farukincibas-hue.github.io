@@ -1246,6 +1246,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .footer-wordmark svg { display: block; width: 100%; height: auto; overflow: visible; }
 .footer-wordmark text {
   fill: rgba(255, 201, 54, 0.95);
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1.2;
   font-family: var(--display);
   font-size: 150px;
   font-weight: 900;
