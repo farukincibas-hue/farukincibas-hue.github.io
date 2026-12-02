@@ -188,7 +188,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   width: 100%;
   margin: 0;
   padding: 22px max(var(--gutter), calc((100% - 1360px) / 2));
-  transition: padding 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
+  transition: padding-top 0.35s ease, padding-bottom 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
 }
 .site-header.site-header-float.is-scrolled {
   padding-block: 10px;
@@ -254,7 +254,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     radial-gradient(45% 60% at 18% 50%, rgba(34, 200, 186, 0.06), rgba(34, 200, 186, 0) 70%);
 }
 .splash-embers { position: absolute; z-index: -1; inset: 0 0 0 40%; overflow: hidden; pointer-events: none; }
-.splash-inner { width: min(1500px, calc(100% - 2 * var(--gutter))); margin: 0 auto; align-self: center; padding: 32px 0 40px; }
+.splash-inner { width: var(--wrap); margin: 0 auto; align-self: center; padding: 32px 0 40px; }
 .splash-copy { max-width: 50rem; }
 .splash h1 {
   margin-bottom: clamp(24px, 3vw, 36px);
@@ -282,7 +282,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .fuse-spark { fill: #fff6d6; filter: drop-shadow(0 0 4px #ffd766) drop-shadow(0 0 10px #ff7a1a); }
 .splash-foot {
   position: relative;
-  width: min(1500px, calc(100% - 2 * var(--gutter)));
+  width: var(--wrap);
   margin: 0 auto;
   padding: 0 0 clamp(28px, 4vw, 48px);
 }
