@@ -7,10 +7,14 @@ Source of the Main Mode Studio website. Static HTML/CSS, no build step: edit, co
 - **This repo is the only source of the site.** It is not generated from the game repos.
 
 ```text
-index.html                  Studio home: hero, one feature block per game, hero roster,
-                            stages, principles, studio, FAQ, footer
+index.html                  Studio home: key-art hero, one colour-world band per game, hero
+                            spotlight + roster, stages, principles, studio, FAQ, footer
 assets/site.css             Single stylesheet shared by every page (Night theme)
-assets/<product>-*.webp     Product imagery (icon, feature graphic, screenshots)
+assets/home.js              Home page motion: fuse, embers, reveals, counters, hero spotlight,
+                            voice lines, gameplay loop. Optional: the page works without it
+assets/<product>-*.webp     Product imagery (icon, feature graphic, screenshots, key art)
+assets/<product>-loop-*.*   Short muted gameplay loops (WebM + MP4 + poster), each under 1.5 MB
+assets/<product>-voice-*.mp3  Hero voice lines copied from the game (see "Adding a DynamiteArena hero")
 products/<slug>/index.html  One page per released product
 press/index.html            Press kit: studio facts, game factsheets, downloadable images
 app-ads.txt                 AdMob verification — do not rename or move
@@ -37,6 +41,14 @@ under `/dynamitearena-legal/`, served at the same kind of address. Their source 
 - All pages link the same `/assets/site.css` and the same Google Fonts line (Bricolage
   Grotesque 700/800, Inter 400/600/700). Never add a `<style>` block or a `style=""` attribute;
   add a reusable class to the stylesheet instead.
+- On the homepage each game's `.game-feature` sits in its own full-width `.world` band
+  (`.world-dynamite`, `.world-wealth`): its own background light and `--accent`. A band fades in
+  from and out to the page navy, so bands can follow each other in any order. A new game gets a
+  new `.world-<name>` class next to those two.
+- Motion is an enhancement. `assets/home.js` adds it through `data-*` hooks (`data-reveal`,
+  `data-reveal-group`, `data-count`, `data-lit-words`, `data-burst`, `data-loop`); without the
+  script, or with "reduce motion" on, every section shows its final state and every number its
+  real value.
 - Breakpoints live only in `site.css`: 940px (two columns stack), 720px (three columns stack),
   560px (phone).
 - Product-specific legal links (privacy policy, terms, store page) belong to that product, both
@@ -76,16 +88,31 @@ under `/dynamitearena-legal/`, served at the same kind of address. Their source 
 A game played in landscape (DynamiteArena) uses 1280×720 screenshots named
 `<slug>-shot-<name>.webp`, plus a 1920×1080 `<slug>-shot-<name>-full.webp` that the press kit
 links as the downloadable original. Use the wide variants instead of the phone ones:
-`.phone-stage-wide` (`.screen-top`, `.screen-bottom`, `.screen-front`) on the homepage,
-`.product-stage-wide` and `.shot-grid-wide` on the product page, `.press-assets-wide` in the
-press kit. Take the shots from the game's Play store set so the site and the store match.
+`.device-stage` on the homepage (`.device-main` plays a gameplay loop, `.device-side` holds one
+screenshot, `.device-cutout` is a hero portrait), `.product-stage-wide` and `.shot-grid-wide` on
+the product page, `.press-assets-wide` in the press kit. Take the shots from the game's Play
+store set so the site and the store match.
+
+The homepage loop is 4–6 seconds of real gameplay, muted, 960×540, cut from the game's own
+footage (DynamiteArena: the store-video takes in `Desktop/Google Ads/DynamiteArena/video_cekim_*`,
+whose `.log` files list every chain and super by time). Ship it as
+`<slug>-loop-<name>.webm` (VP9) and `.mp4` (H.264, `+faststart`), each under 1.5 MB, plus a
+`<slug>-loop-<name>-poster.webp` frame. `home.js` plays it only while it is on screen and never
+with reduced motion.
 
 ## Adding a DynamiteArena hero
 
-Export the portrait to `assets/dynamitearena-hero-<name>.webp` (480×360, transparent) and add
-one `<li class="hero-card tint-…">` to the rail in both `index.html` and
-`products/dynamitearena/index.html`, picking one of the `.tint-*`
-classes. The rail scrolls, so nothing else changes.
+Export the portrait to `assets/dynamitearena-hero-<name>.webp` (480×360, transparent) and the
+hero's menu pick line from the game (`assets/audio/voices/<hero>_pick_1.wav` in the game repo)
+to `assets/dynamitearena-voice-<name>.mp3` (mono, 64 kbps). Then add one `<li>` to the rail in
+both pages, picking one of the `.tint-*` classes:
+
+- `index.html`: copy one `<li class="hero-card hero-card-pick tint-…">` with its
+  `<button class="hero-pick" data-voice="…">`. Pressing it moves the hero into the spotlight
+  above the rail; the spotlight's own "Hear" button plays the voice line.
+- `products/dynamitearena/index.html`: copy one plain `<li class="hero-card tint-…">`.
+
+The rail scrolls, so nothing else changes.
 
 ## Checklist before pushing
 

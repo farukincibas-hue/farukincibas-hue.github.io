@@ -12,11 +12,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Inter:wght@400;600;700&amp;display=swap" />
   <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="preload" as="image" href="/assets/dynamitearena-keyart.webp" media="(min-width: 721px)" />
+  <link rel="preload" as="image" href="/assets/dynamitearena-keyart-960.webp" media="(max-width: 720px)" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Main Mode Studio — Independent Games" />
   <meta property="og:description" content="Every game has a main mode. We build that one first." />
   <meta property="og:url" content="https://mainmodestudio.com/" />
   <meta property="og:image" content="https://mainmodestudio.com/assets/dynamitearena-feature.webp" />
+  <script src="/assets/home.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -28,6 +31,7 @@
     </a>
     <nav class="site-nav" aria-label="Primary navigation">
       <a href="#games">Games</a>
+      <a href="#heroes">Heroes</a>
       <a href="#studio">Studio</a>
       <a href="#faq">FAQ</a>
       <a class="nav-pill" href="https://www.youtube.com/@MainModeStudio" target="_blank" rel="noopener">YouTube <span aria-hidden="true">↗</span></a>
@@ -35,20 +39,33 @@
   </header>
 
   <main id="main-content">
-    <section class="home-hero" aria-labelledby="hero-title">
-      <p class="hero-kicker"><span>Independent game studio</span><span class="dot" aria-hidden="true"></span><span>Türkiye</span></p>
-      <h1 id="hero-title">Every game has a <span class="accent nowrap">main mode.</span></h1>
-      <div class="hero-row">
-        <p>The one people return to once the novelty wears off. That is the only mode worth building, so it is the one we start from.</p>
+    <!-- Hero art belongs to the flagship of the moment (README). The art is decorative: the heading carries the message. -->
+    <section class="splash" aria-labelledby="hero-title">
+      <picture class="splash-art">
+        <source media="(max-width: 720px)" srcset="/assets/dynamitearena-keyart-960.webp" />
+        <img src="/assets/dynamitearena-keyart.webp" alt="" width="1536" height="1024" fetchpriority="high" />
+      </picture>
+      <div class="splash-embers" aria-hidden="true" data-embers></div>
+      <div class="splash-inner">
+        <p class="hero-kicker"><span>Independent game studio</span><span class="dot" aria-hidden="true"></span><span>Türkiye</span></p>
+        <h1 id="hero-title">Every game has a <span class="fuse-word">main mode.<svg class="fuse" viewBox="0 0 400 24" aria-hidden="true" focusable="false"><path id="fuse-path" class="fuse-track" pathLength="100" d="M4 14 C 90 4, 180 24, 270 12 S 380 6, 396 13" /><path class="fuse-burn" pathLength="100" d="M4 14 C 90 4, 180 24, 270 12 S 380 6, 396 13"><animate attributeName="stroke-dashoffset" values="0;-100" dur="7s" repeatCount="indefinite" /></path><circle class="fuse-spark" r="6"><animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#fuse-path" /></animateMotion></circle></svg></span></h1>
+        <p class="splash-lead">The one people return to once the novelty wears off. That is the only mode worth building, so it is the one we start from.</p>
         <div class="button-row">
-          <a class="button button-gold" href="#games">See the games <span aria-hidden="true">↓</span></a>
-          <a class="button" href="https://www.youtube.com/@MainModeStudio" target="_blank" rel="noopener">Follow on YouTube <span aria-hidden="true">↗</span></a>
+          <a class="button button-gold" href="#games" data-burst><span class="roll"><span data-text="See the games ↓">See the games <span aria-hidden="true">↓</span></span></span></a>
+          <a class="button" href="https://www.youtube.com/@MainModeStudio" target="_blank" rel="noopener"><span class="roll"><span data-text="Follow on YouTube ↗">Follow on YouTube <span aria-hidden="true">↗</span></span></span></a>
         </div>
       </div>
+      <!-- Facts only (README: numbers are facts, never estimates). -->
+      <ul class="proof-strip" aria-label="At a glance">
+        <li><img src="/assets/dynamitearena-icon.webp" alt="" width="44" height="44" /><span><strong>DynamiteArena</strong><small>Free on Google Play · 10 languages</small></span></li>
+        <li><img src="/assets/wealthbound-icon.webp" alt="" width="44" height="44" /><span><strong>Wealthbound</strong><small>Free on Google Play · 6 languages</small></span></li>
+        <li><span class="proof-num">40</span><small>campaign levels in DynamiteArena, playable offline</small></li>
+        <li><span class="proof-num proof-num-teal">0</span><small>paywalls: every game can be finished without paying</small></li>
+      </ul>
     </section>
 
-    <section class="section section-rule" id="games" aria-labelledby="games-title">
-      <div class="wrap">
+    <section id="games" aria-labelledby="games-title">
+      <div class="wrap games-head">
         <div class="section-head">
           <div>
             <p class="eyebrow">The catalog</p>
@@ -56,97 +73,132 @@
           </div>
           <p>One release at a time, each with its own world, its own rules and its own page.</p>
         </div>
+      </div>
 
-        <article class="game-feature" id="dynamitearena" aria-labelledby="dynamitearena-title">
-          <div class="game-feature-media">
-            <div class="phone-stage phone-stage-wide">
-              <div class="phone screen-top"><img src="/assets/dynamitearena-shot-main-menu.webp" alt="DynamiteArena main menu with Campaign, Multiplayer, Character and Settings" width="1280" height="720" loading="lazy" /></div>
-              <div class="phone screen-bottom"><img src="/assets/dynamitearena-shot-giant-dynamite.webp" alt="Blaster's Giant dynamite blasting a cross of fire through the crates" width="1280" height="720" loading="lazy" /></div>
-              <div class="phone screen-front"><img src="/assets/dynamitearena-shot-chain.webp" alt="A three-dynamite chain blast sweeping across an icy arena" width="1280" height="720" loading="lazy" /></div>
-            </div>
-          </div>
-          <div>
-            <p class="chip chip-live">Live on Google Play</p>
-            <div class="game-title">
-              <img src="/assets/dynamitearena-icon.webp" alt="" width="60" height="60" />
-              <div>
-                <h3 id="dynamitearena-title">DynamiteArena</h3>
-                <p>3D dynamite battler · Free · 10 languages</p>
+      <!-- One .world band per game: its own light and accent (README). -->
+      <div class="world world-dynamite">
+        <div class="wrap">
+          <article class="game-feature" id="dynamitearena" aria-labelledby="dynamitearena-title">
+            <div class="game-feature-media" data-reveal>
+              <div class="device-stage">
+                <div class="device device-main">
+                  <video muted loop playsinline preload="none" width="960" height="540" poster="/assets/dynamitearena-loop-chain-poster.webp" aria-label="DynamiteArena gameplay: a chain of dynamite blasts sweeping across an icy arena" data-loop>
+                    <source src="/assets/dynamitearena-loop-chain.webm" type="video/webm" />
+                    <source src="/assets/dynamitearena-loop-chain.mp4" type="video/mp4" />
+                  </video>
+                  <span class="device-tag">Real gameplay</span>
+                </div>
+                <div class="device device-side"><img src="/assets/dynamitearena-shot-giant-dynamite.webp" alt="Blaster's Giant dynamite blasting a cross of fire through the crates" width="1280" height="720" loading="lazy" /></div>
+                <img class="device-cutout" src="/assets/dynamitearena-hero-blaster.webp" alt="" width="480" height="360" loading="lazy" />
               </div>
             </div>
-            <p class="game-tagline">Throw. Bounce. Chain.</p>
-            <p class="game-copy">A fast, colorful arena battler. Clear the crates, grab power-ups, corner your rivals and be the last one standing.</p>
-            <ul class="feature-tiles" aria-label="What is in DynamiteArena">
-              <li><h4>Online four-player arena</h4><p>Quick Play drops you into a free-for-all in seconds, or share a room code with friends.</p></li>
-              <li><h4>A 40-level campaign</h4><p>Four chapters of robots, traps and boss fights. Plays offline, anywhere.</p></li>
-              <li><h4>Fair from the first match</h4><p>Everyone starts with one dynamite. Power-ups are picked up in the arena.</p></li>
-              <li><h4>Friendly by design</h4><p>There is no chat at all, so online play stays friendly.</p></li>
+            <div data-reveal>
+              <p class="chip chip-live">Live on Google Play</p>
+              <div class="game-title">
+                <img src="/assets/dynamitearena-icon.webp" alt="" width="60" height="60" />
+                <div>
+                  <h3 id="dynamitearena-title">DynamiteArena</h3>
+                  <p>3D dynamite battler · Free · 10 languages</p>
+                </div>
+              </div>
+              <p class="tagline-kinetic"><span>Throw.</span> <span>Bounce.</span> <span>Chain.</span></p>
+              <p class="game-copy">A fast, colorful arena battler. Clear the crates, grab power-ups, corner your rivals and be the last one standing.</p>
+              <ul class="feature-tiles" aria-label="What is in DynamiteArena">
+                <li><h4>Online four-player arena</h4><p>Quick Play drops you into a free-for-all in seconds, or share a room code with friends.</p></li>
+                <li><h4>A 40-level campaign</h4><p>Four chapters of robots, traps and boss fights. Plays offline, anywhere.</p></li>
+                <li><h4>Fair from the first match</h4><p>Everyone starts with one dynamite. Power-ups are picked up in the arena.</p></li>
+                <li><h4>Friendly by design</h4><p>There is no chat at all, so online play stays friendly.</p></li>
+              </ul>
+              <div class="button-row">
+                <a class="button button-small button-light" href="/products/dynamitearena/">Explore DynamiteArena <span aria-hidden="true">→</span></a>
+                <a class="button button-small" href="https://play.google.com/store/apps/details?id=com.dynamitearena.game" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <div class="roster" id="heroes" data-roster>
+            <div class="roster-head">
+              <div>
+                <h3 id="heroes-title">Pick your hero</h3>
+                <p>Every DynamiteArena hero brings a super of their own. Pick one to bring them forward.</p>
+              </div>
+              <div class="rail-controls" data-rail-controls>
+                <button class="rail-button" type="button" data-rail-prev aria-label="Previous heroes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 6 9l5 5"/></svg></button>
+                <button class="rail-button" type="button" data-rail-next aria-label="Next heroes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 5 5-5 5"/></svg></button>
+              </div>
+            </div>
+            <!-- The spotlight shows the pressed card; home.js copies the card's image, name, text, tint and voice into it. -->
+            <div class="spotlight tint-gold" data-spotlight>
+              <div class="spotlight-clip" aria-hidden="true"><p class="spotlight-ghost" data-spot-ghost>Blaster</p></div>
+              <img class="spotlight-img" src="/assets/dynamitearena-hero-blaster.webp" alt="" width="480" height="360" loading="lazy" data-spot-img />
+              <div class="spotlight-copy" aria-live="polite">
+                <p class="eyebrow">Hero</p>
+                <p class="spotlight-name" data-spot-name>Blaster</p>
+                <p class="spotlight-text" data-spot-text>Giant dynamite that blasts straight through crates.</p>
+                <button class="voice-button" type="button" data-voice hidden>
+                  <svg class="voice-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v4h3l5 4V5L7 9H4z"/><path d="M15.5 8a4 4 0 0 1 0 6"/><path d="M18 5.5a7.5 7.5 0 0 1 0 11"/></svg>
+                  <span class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span data-voice-label>Hear Blaster</span>
+                </button>
+              </div>
+            </div>
+            <!-- One <li> per hero, tinted with one of the .tint-* classes, with the hero's pick line from the game as data-voice. A new hero is one more <li>: the rail scrolls, so the section never grows. -->
+            <ul class="hero-rail hero-rail-pick" aria-labelledby="heroes-title" data-hero-rail>
+              <li class="hero-card hero-card-pick tint-gold"><button class="hero-pick" type="button" aria-pressed="true" data-voice="/assets/dynamitearena-voice-blaster.mp3"><img src="/assets/dynamitearena-hero-blaster.webp" alt="" width="480" height="360" loading="lazy" /><span class="hero-pick-name">Blaster</span><span class="hero-pick-text">Giant dynamite that blasts straight through crates.</span></button></li>
+              <li class="hero-card hero-card-pick tint-blue"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-magnet.mp3"><img src="/assets/dynamitearena-hero-magnet.webp" alt="" width="480" height="360" loading="lazy" /><span class="hero-pick-name">Magnet</span><span class="hero-pick-text">Dynamite that chases down an enemy.</span></button></li>
+              <li class="hero-card hero-card-pick tint-green"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-trapper.mp3"><img src="/assets/dynamitearena-hero-trapper.webp" alt="" width="480" height="360" loading="lazy" /><span class="hero-pick-name">Trapper</span><span class="hero-pick-text">Plants a mine that waits for someone to come close.</span></button></li>
+              <li class="hero-card hero-card-pick tint-purple"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-guard.mp3"><img src="/assets/dynamitearena-hero-guard.webp" alt="" width="480" height="360" loading="lazy" /><span class="hero-pick-name">Guard</span><span class="hero-pick-text">Raises a shield that blocks a hit.</span></button></li>
+              <li class="hero-card hero-card-pick tint-teal"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-hopper.mp3"><img src="/assets/dynamitearena-hero-hopper.webp" alt="" width="480" height="360" loading="lazy" /><span class="hero-pick-name">Hopper</span><span class="hero-pick-text">Springs out of danger.</span></button></li>
+              <li class="hero-card hero-card-pick tint-pink"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-sticky.mp3"><img src="/assets/dynamitearena-hero-sticky.webp" alt="" width="480" height="360" loading="lazy" /><span class="hero-pick-name">Sticky</span><span class="hero-pick-text">Gum that slows enemies down.</span></button></li>
             </ul>
-            <div class="button-row">
-              <a class="button button-small button-light" href="/products/dynamitearena/">Explore DynamiteArena <span aria-hidden="true">→</span></a>
-              <a class="button button-small" href="https://play.google.com/store/apps/details?id=com.dynamitearena.game" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a>
-            </div>
           </div>
-        </article>
-
-        <div class="roster">
-          <div class="roster-head">
-            <div>
-              <h3 id="heroes-title">Pick your hero</h3>
-              <p>Every DynamiteArena hero brings a super of their own.</p>
-            </div>
-            <div class="rail-controls" data-rail-controls>
-              <button class="rail-button" type="button" data-rail-prev aria-label="Previous heroes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 6 9l5 5"/></svg></button>
-              <button class="rail-button" type="button" data-rail-next aria-label="Next heroes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 5 5-5 5"/></svg></button>
-            </div>
-          </div>
-          <!-- One <li> per hero, tinted with one of the .tint-* classes. A new hero is one more <li>: the rail scrolls, so the section never grows. -->
-          <ul class="hero-rail" aria-labelledby="heroes-title" data-hero-rail>
-            <li class="hero-card tint-gold"><img src="/assets/dynamitearena-hero-blaster.webp" alt="Blaster" width="480" height="360" loading="lazy" /><div><h4>Blaster</h4><p>Giant dynamite that blasts straight through crates.</p></div></li>
-            <li class="hero-card tint-blue"><img src="/assets/dynamitearena-hero-magnet.webp" alt="Magnet" width="480" height="360" loading="lazy" /><div><h4>Magnet</h4><p>Dynamite that chases down an enemy.</p></div></li>
-            <li class="hero-card tint-green"><img src="/assets/dynamitearena-hero-trapper.webp" alt="Trapper" width="480" height="360" loading="lazy" /><div><h4>Trapper</h4><p>Plants a mine that waits for someone to come close.</p></div></li>
-            <li class="hero-card tint-purple"><img src="/assets/dynamitearena-hero-guard.webp" alt="Guard" width="480" height="360" loading="lazy" /><div><h4>Guard</h4><p>Raises a shield that blocks a hit.</p></div></li>
-            <li class="hero-card tint-teal"><img src="/assets/dynamitearena-hero-hopper.webp" alt="Hopper" width="480" height="360" loading="lazy" /><div><h4>Hopper</h4><p>Springs out of danger.</p></div></li>
-            <li class="hero-card tint-pink"><img src="/assets/dynamitearena-hero-sticky.webp" alt="Sticky" width="480" height="360" loading="lazy" /><div><h4>Sticky</h4><p>Gum that slows enemies down.</p></div></li>
-          </ul>
         </div>
+      </div>
 
-        <article class="game-feature game-feature-reverse" id="wealthbound" aria-labelledby="wealthbound-title">
-          <div class="game-feature-media">
-            <div class="phone-stage">
-              <div class="phone phone-left"><img src="/assets/wealthbound-careers.webp" alt="Receive a career and starting finances" width="576" height="1024" loading="lazy" /></div>
-              <div class="phone phone-right"><img src="/assets/wealthbound-assets.webp" alt="Decide whether to buy an income-producing business" width="576" height="1024" loading="lazy" /></div>
-              <div class="phone phone-center"><img src="/assets/wealthbound-board.webp" alt="Race a rival around the Wealthbound board" width="576" height="1024" loading="lazy" /></div>
-            </div>
-          </div>
-          <div>
-            <p class="chip chip-live">Live on Google Play</p>
-            <div class="game-title">
-              <img src="/assets/wealthbound-icon.webp" alt="" width="60" height="60" />
-              <div>
-                <h3 id="wealthbound-title">Wealthbound</h3>
-                <p>Money board game · Free · 6 languages</p>
+      <div class="world world-wealth">
+        <div class="wrap">
+          <article class="game-feature game-feature-reverse" id="wealthbound" aria-labelledby="wealthbound-title">
+            <div class="game-feature-media" data-reveal>
+              <div class="phone-stage">
+                <div class="phone phone-left"><img src="/assets/wealthbound-careers.webp" alt="Receive a career and starting finances" width="576" height="1024" loading="lazy" /></div>
+                <div class="phone phone-right"><img src="/assets/wealthbound-assets.webp" alt="Decide whether to buy an income-producing business" width="576" height="1024" loading="lazy" /></div>
+                <div class="phone phone-center"><img src="/assets/wealthbound-board.webp" alt="Race a rival around the Wealthbound board" width="576" height="1024" loading="lazy" /></div>
               </div>
             </div>
-            <p class="game-tagline">Outrun your expenses. Build your freedom.</p>
-            <p class="game-copy">Draw a career, move through an unpredictable board and build income-producing assets. Reach financial freedom before your rival, or before life sends your plan off course.</p>
-            <ol class="step-list" aria-label="What you do in Wealthbound">
-              <li><span class="step-num" aria-hidden="true">01</span><div><h4>Freedom has a finish line</h4><p>Cover monthly expenses with passive income before your rival gets there.</p></div></li>
-              <li><span class="step-num" aria-hidden="true">02</span><div><h4>Make money work for you</h4><p>Balance cash, debt and assets while every opportunity asks for a trade-off.</p></div></li>
-              <li><span class="step-num" aria-hidden="true">03</span><div><h4>No two runs are the same</h4><p>New careers, a different mix of businesses and life events you cannot plan for.</p></div></li>
-            </ol>
-            <div class="button-row">
-              <a class="button button-small button-light" href="/products/wealthbound/">Explore Wealthbound <span aria-hidden="true">→</span></a>
-              <a class="button button-small" href="https://play.google.com/store/apps/details?id=com.wealthbound.app" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a>
-              <a class="button button-small" href="https://www.youtube.com/watch?v=weS8EK2cBG4" target="_blank" rel="noopener"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 2.2v9.6L11.5 7z"/></svg>Watch gameplay</a>
+            <div data-reveal>
+              <p class="chip chip-live">Live on Google Play</p>
+              <div class="game-title">
+                <img src="/assets/wealthbound-icon.webp" alt="" width="60" height="60" />
+                <div>
+                  <h3 id="wealthbound-title">Wealthbound</h3>
+                  <p>Money board game · Free · 6 languages</p>
+                </div>
+              </div>
+              <p class="game-tagline">Outrun your expenses. Build your freedom.</p>
+              <p class="game-copy">Draw a career, move through an unpredictable board and build income-producing assets. Reach financial freedom before your rival, or before life sends your plan off course.</p>
+              <ol class="step-list" aria-label="What you do in Wealthbound">
+                <li><span class="step-num" aria-hidden="true">01</span><div><h4>Freedom has a finish line</h4><p>Cover monthly expenses with passive income before your rival gets there.</p></div></li>
+                <li><span class="step-num" aria-hidden="true">02</span><div><h4>Make money work for you</h4><p>Balance cash, debt and assets while every opportunity asks for a trade-off.</p></div></li>
+                <li><span class="step-num" aria-hidden="true">03</span><div><h4>No two runs are the same</h4><p>New careers, a different mix of businesses and life events you cannot plan for.</p></div></li>
+              </ol>
+              <div class="freedom" data-freedom>
+                <div class="freedom-labels" aria-hidden="true"><span>Passive income</span><span>Monthly expenses</span></div>
+                <div class="freedom-bar" aria-hidden="true"><span class="freedom-fill"></span><span class="freedom-line"></span></div>
+                <p>The moment the green bar crosses the line, you are free.</p>
+              </div>
+              <div class="button-row">
+                <a class="button button-small button-light" href="/products/wealthbound/">Explore Wealthbound <span aria-hidden="true">→</span></a>
+                <a class="button button-small" href="https://play.google.com/store/apps/details?id=com.wealthbound.app" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a>
+                <a class="button button-small" href="https://www.youtube.com/watch?v=weS8EK2cBG4" target="_blank" rel="noopener"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 2.2v9.6L11.5 7z"/></svg>Watch gameplay</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <figure class="quote-card">
-          <figcaption>Why Wealthbound exists</figcaption>
-          <blockquote>Money decides how everyone's life goes, and almost nobody gets to practise it first. Wealthbound is a version you can practise in a few minutes: real rules, real trade-offs, one clear finish line.</blockquote>
-        </figure>
+          <figure class="quote-card">
+            <figcaption>Why Wealthbound exists</figcaption>
+            <blockquote data-lit-words>Money decides how everyone's life goes, and almost nobody gets to practise it first. Wealthbound is a version you can practise in a few minutes: real rules, real trade-offs, one clear finish line.</blockquote>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -157,7 +209,8 @@
           <h2 class="section-title" id="stages-title">From paper to your phone</h2>
           <p>Every game moves through the same four stages. This is where each one is today.</p>
         </div>
-        <ol class="stage-list">
+        <div class="stage-track" aria-hidden="true" data-stage-track><span></span></div>
+        <ol class="stage-list" data-reveal-group>
           <li class="stage">
             <div class="stage-head"><span class="stage-num" aria-hidden="true">1</span><h3>On paper</h3></div>
             <p>Rules and numbers first, away from any screen.</p>
@@ -191,7 +244,7 @@
             <h2 class="section-title" id="principles-title">How the studio works</h2>
           </div>
         </div>
-        <ol class="principles">
+        <ol class="principles" data-reveal-group>
           <li><p class="principle-num" aria-hidden="true">01</p><h3>Systems before screens</h3><p>Rules and economy are written as pure logic, away from the interface. If the model is not interesting on paper, no amount of polish rescues it.</p></li>
           <li><p class="principle-num" aria-hidden="true">02</p><h3>Free without the fine print</h3><p>No paywalled progress, no timers you have to pay to skip. Everything we ship can be finished without opening your wallet.</p></li>
           <li><p class="principle-num" aria-hidden="true">03</p><h3>Ship small, then sharpen</h3><p>One release at a time, sharpened with the people actually playing it. New updates and languages beat a longer backlog.</p></li>
@@ -201,7 +254,7 @@
 
     <section class="section section-rule" id="studio" aria-labelledby="studio-title">
       <div class="wrap studio-grid">
-        <div class="studio-copy">
+        <div class="studio-copy" data-reveal>
           <img class="studio-mark" src="/main-mode-studio-logo.png" alt="" width="64" height="64" loading="lazy" />
           <h2 id="studio-title">One person.<br />Every system.</h2>
           <p class="lead">Main Mode Studio is one person who designs the systems, writes the code, balances the numbers and ships the builds.</p>
@@ -209,9 +262,9 @@
         </div>
         <div>
           <dl class="stat-list">
-            <div class="stat"><dt>Studio founded, working from Türkiye</dt><dd>2026</dd></div>
-            <div class="stat stat-teal"><dt>Games live on Google Play</dt><dd>2</dd></div>
-            <div class="stat stat-gold"><dt>Campaign levels in DynamiteArena</dt><dd>40</dd></div>
+            <div class="stat"><dt>Studio founded, working from Türkiye</dt><dd data-count="2026" data-count-from="2000">2026</dd></div>
+            <div class="stat stat-teal"><dt>Games live on Google Play</dt><dd data-count="2">2</dd></div>
+            <div class="stat stat-gold"><dt>Campaign levels in DynamiteArena</dt><dd data-count="40">40</dd></div>
           </dl>
           <a class="press-card" href="/press/">
             <span><strong>Press kit</strong><small>Logos, screenshots and fact sheets, ready to use.</small></span>
@@ -229,7 +282,7 @@
             <h2 class="section-title" id="faq-title">Good to know</h2>
           </div>
         </div>
-        <div class="faq-grid">
+        <div class="faq-grid" data-reveal-group>
           <div class="faq-item"><h3>Are the games free?</h3><p>Yes. Both games are free on Google Play, and everything in them can be finished without paying.</p></div>
           <div class="faq-item"><h3>Where can I play?</h3><p>On Android, through Google Play. Both DynamiteArena and Wealthbound are live now.</p></div>
           <div class="faq-item"><h3>Can I play DynamiteArena offline?</h3><p>Yes. The 40-level campaign plays offline, anywhere. Online four-player battles need a connection.</p></div>
@@ -248,7 +301,7 @@
           <p class="eyebrow">Stay in the loop</p>
           <h2>See what we<br />build next.</h2>
         </div>
-        <a class="button button-gold" href="https://www.youtube.com/@MainModeStudio" target="_blank" rel="noopener">Follow on YouTube <span aria-hidden="true">↗</span></a>
+        <a class="button button-gold" href="https://www.youtube.com/@MainModeStudio" target="_blank" rel="noopener"><span class="roll"><span data-text="Follow on YouTube ↗">Follow on YouTube <span aria-hidden="true">↗</span></span></span></a>
       </div>
       <div class="footer-main">
         <a class="footer-brand" href="/" aria-label="Main Mode Studio home">
@@ -292,39 +345,5 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    // Hero rail arrows: scroll two cards at a time; hidden when every hero fits.
-    (function () {
-      var rail = document.querySelector('[data-hero-rail]');
-      var controls = document.querySelector('[data-rail-controls]');
-      if (!rail || !controls) return;
-      var prev = controls.querySelector('[data-rail-prev]');
-      var next = controls.querySelector('[data-rail-next]');
-      var step = function () {
-        var card = rail.querySelector('li');
-        return card ? (card.getBoundingClientRect().width + 16) * 2 : 400;
-      };
-      var update = function () {
-        var max = rail.scrollWidth - rail.clientWidth;
-        controls.hidden = max <= 2;
-        prev.disabled = rail.scrollLeft <= 2;
-        next.disabled = rail.scrollLeft >= max - 2;
-      };
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var go = function (dir) {
-        var start = rail.scrollLeft;
-        var target = Math.max(0, Math.min(rail.scrollWidth - rail.clientWidth, start + dir * step()));
-        rail.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
-        // Some embedded browsers skip smooth scrolling entirely; jump if nothing moved.
-        setTimeout(function () { if (rail.scrollLeft === start) rail.scrollLeft = target; update(); }, 400);
-      };
-      prev.addEventListener('click', function () { go(-1); });
-      next.addEventListener('click', function () { go(1); });
-      rail.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update);
-      update();
-    })();
-  </script>
 </body>
 </html>
