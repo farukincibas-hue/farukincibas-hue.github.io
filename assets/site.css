@@ -285,6 +285,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-weight: 850;
   letter-spacing: -0.035em;
   line-height: 0.98;
+  overflow-wrap: break-word;
 }
 .br-wide { display: inline; }
 .splash-lead {
@@ -295,7 +296,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   line-height: 1.55;
 }
 /* "main mode." sits on a lit fuse that burns down and starts again */
-.fuse-word { position: relative; display: inline-block; color: var(--gold); white-space: nowrap; }
+/* No nowrap: with an enlarged text setting on an iPhone the words grew past the screen and were cut.
+   As an inline-block capped at the line width, the phrase moves to its own line and, only if it
+   still does not fit, wraps inside, with the fuse under it. */
+.fuse-word { position: relative; display: inline-block; max-width: 100%; color: var(--gold); }
 .fuse { position: absolute; left: 0; bottom: -0.2em; width: 100%; height: auto; overflow: visible; }
 .fuse path { fill: none; stroke-linecap: round; stroke-width: 5; }
 .fuse-track { stroke: rgba(255, 201, 54, 0.16); }
@@ -1209,7 +1213,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Cinema: the gameplay loop, full width and full size from the first moment it is seen */
 .cinema { position: relative; margin-top: clamp(48px, 6vw, 96px); --p: 1; }
-.cinema-sticky { position: relative; height: 100vh; height: 100svh; max-height: 62.5vw; min-height: 420px; overflow: hidden; }
+/* Exactly the video's 16:9, so nothing is cropped (filling the screen cut off the game's top bar) */
+.cinema-sticky { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
 .cinema-frame {
   position: absolute;
   inset: 0;
@@ -1298,8 +1303,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .game-index-meta { font-size: 0.9375rem; }
   .game-index-go { width: 40px; height: 40px; }
   .spotlight { flex-direction: column; align-items: stretch; margin-top: 120px; }
-  .cinema-sticky { height: auto; min-height: 0; max-height: none; aspect-ratio: 4 / 3; }
-  .cinema-copy { bottom: 22px; }
+  /* On a phone the 16:9 video is short, so the caption sits under it instead of over it */
+  .cinema-sticky { aspect-ratio: auto; overflow: visible; }
+  .cinema-frame { position: relative; background: none; }
+  .cinema-frame video { position: relative; display: block; height: auto; aspect-ratio: 16 / 9; }
+  .cinema-frame::after { display: none; }
+  .cinema-copy { position: relative; left: auto; right: auto; bottom: auto; padding: 20px var(--gutter) 0; }
   .cinema-kicker { margin-bottom: 8px; font-size: 0.75rem; }
   .cinema-title { font-size: clamp(1.75rem, 8vw, 2.5rem); }
   /* The heading must always fit: "main mode." never wraps, so the size follows the screen width (an iPhone cut it off) */
