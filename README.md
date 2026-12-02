@@ -96,7 +96,12 @@ under `/dynamitearena-legal/`, served at the same kind of address. Their source 
    id (`#shot-<game>-<name>`); copy those too and keep the ids unique. Studio-level material (description, factsheet, logo)
    stays in the section above and must not gain game-specific wording. A release with no press
    kit entry is invisible to anyone writing about it.
-8. **Check** — every width in the checklist below, every link, and that the new page has no
+8. **Search and sharing** — add the page to `sitemap.xml`; give it a 1200×630 JPG share image
+   `assets/og-<slug>.jpg` (from the store feature graphic) in its `og:image` tags; and copy the
+   `application/ld+json` block from `products/wealthbound/index.html`, changing every fact
+   (name, URLs, description, genre, players, languages, release month, rating). Facts only: never
+   add ratings, review counts or download numbers that the page does not show.
+9. **Check** — every width in the checklist below, every link, and that the new page has no
    `<style>` block, no `style=""` attribute and no hardcoded color outside `site.css`.
 
 ### Landscape games
@@ -136,10 +141,26 @@ both pages, picking one of the `.tint-*` classes:
 
 The rail scrolls, so nothing else changes.
 
+## Search and sharing
+
+- `robots.txt` allows everything and points to `sitemap.xml`, which lists every public page. The
+  site is (to be) registered in Google Search Console; resubmit the sitemap there after adding a
+  page.
+- Structured data (`application/ld+json` in `<head>`): the home page describes the studio
+  (`Organization`, `WebSite`); each product page describes its game (`VideoGame` +
+  `MobileApplication`, with the Google Play link as `installUrl`) and its breadcrumb. Update it
+  when a fact on the page changes (languages, players, rating). Check with Google's Rich Results
+  Test after editing.
+- Share cards: every page has a 1200×630 JPG `og:image` (WebP is not shown by every chat app),
+  its size and alt text, `og:site_name` and `twitter:card` = `summary_large_image`.
+- Speed: the home page's largest element is the hero art. Its entrance and the intro's logo
+  animate brightness, blur and scale, never opacity from 0, because Largest Contentful Paint
+  ignores invisible elements and would otherwise be measured late.
+
 ## Checklist before pushing
 
 - [ ] Every internal link resolves (`/`, `/products/<slug>/`, footer legal links)
-- [ ] Each page has a unique `<title>`, `description`, canonical and `og:image`
+- [ ] Each page has a unique `<title>`, `description`, canonical and 1200×630 `og:image`, and is in `sitemap.xml`
 - [ ] Images use `loading="lazy"` below the fold and have real `width`/`height`
 - [ ] Alt text on every meaningful image, empty `alt=""` on decorative ones
 - [ ] Layout verified at 1440, 1024, 768 and 375px: nothing wider than the screen, no cut-off text

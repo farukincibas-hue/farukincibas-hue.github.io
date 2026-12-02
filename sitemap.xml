@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every public page of the site. Add a product page here when it ships (README, "Adding a new product"). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://mainmodestudio.com/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://mainmodestudio.com/products/dynamitearena/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://mainmodestudio.com/products/wealthbound/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://mainmodestudio.com/press/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://mainmodestudio.com/dynamitearena-legal/privacy-policy.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://mainmodestudio.com/dynamitearena-legal/terms-of-service.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+</urlset>

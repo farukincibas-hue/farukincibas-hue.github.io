@@ -11,17 +11,60 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&amp;family=Inter:opsz,wght@14..32,400..700&amp;display=swap" />
-  <link rel="stylesheet" href="/assets/site.css?v=2026-12-02i" />
+  <link rel="stylesheet" href="/assets/site.css?v=2026-12-02j" />
   <link rel="preload" as="image" href="/assets/dynamitearena-keyart.webp" media="(min-width: 721px)" />
   <link rel="preload" as="image" href="/assets/dynamitearena-keyart-960.webp" media="(max-width: 720px)" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Main Mode Studio — Independent Games" />
   <meta property="og:description" content="Every game has a main mode. We build that one first." />
   <meta property="og:url" content="https://mainmodestudio.com/" />
-  <meta property="og:image" content="https://mainmodestudio.com/assets/dynamitearena-feature.webp" />
-  <script src="/assets/home.js?v=2026-12-02i" defer></script>
+  <meta property="og:image" content="https://mainmodestudio.com/assets/og-studio.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The six DynamiteArena heroes in front of a dynamite blast" />
+  <meta property="og:site_name" content="Main Mode Studio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script src="/assets/home.js?v=2026-12-02j" defer></script>
   <!-- Short brand intro, once per browser session, never with reduced motion (see .intro in site.css) -->
   <script>try{if(!sessionStorage.getItem('mm-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-on');sessionStorage.setItem('mm-intro','1')}}catch(e){}</script>
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://mainmodestudio.com/#studio",
+        "name": "Main Mode Studio",
+        "url": "https://mainmodestudio.com/",
+        "logo": "https://mainmodestudio.com/main-mode-studio-logo.png",
+        "description": "A one-person independent game studio from Türkiye. DynamiteArena and Wealthbound are out now on Google Play.",
+        "foundingDate": "2026",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "TR"
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Ömer Faruk İncibaş"
+        },
+        "sameAs": [
+          "https://www.youtube.com/@MainModeStudio",
+          "https://www.linkedin.com/in/omer-faruk-incibas/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://mainmodestudio.com/#website",
+        "url": "https://mainmodestudio.com/",
+        "name": "Main Mode Studio",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://mainmodestudio.com/#studio"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="home">
   <div class="intro" aria-hidden="true">
