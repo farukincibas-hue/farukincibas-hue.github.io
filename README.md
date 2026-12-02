@@ -51,6 +51,9 @@ under `/dynamitearena-legal/`, served at the same kind of address. Their source 
   real value.
 - Breakpoints live only in `site.css`: 940px (two columns stack), 720px (three columns stack),
   560px (phone).
+- GitHub Pages lets browsers keep a file for 10 minutes. When a page's new markup needs the new
+  `site.css` or `home.js`, change the `?v=<date>` on that page's links in the same commit, or a
+  returning visitor gets the new page with the old stylesheet and sees it broken.
 - Product-specific legal links (privacy policy, terms, store page) belong to that product, both
   on its page and under its name in the footer `Games` column — never in the global footer row.
 - Absolute, root-relative paths (`/assets/...`, `/products/<slug>/`) everywhere, so pages work
