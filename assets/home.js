@@ -320,26 +320,6 @@
     update();
   }
 
-  // Cinema: --p goes 0 → 1 while the section's sticky frame is pinned, growing the video to full screen.
-  function initCinema() {
-    var box = document.querySelector('[data-cinema]');
-    if (!box || reduce) return;
-    var queued = false;
-    var update = function () {
-      queued = false;
-      var r = box.getBoundingClientRect();
-      var run = r.height - window.innerHeight;
-      if (run <= 0) { box.style.setProperty('--p', '1'); return; }
-      var p = Math.max(0, Math.min(1, -r.top / (run * 0.7)));
-      p = 1 - Math.pow(1 - p, 2); // ease out
-      box.style.setProperty('--p', p.toFixed(4));
-    };
-    var queue = function () { if (!queued) { queued = true; requestAnimationFrame(update); } };
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    update();
-  }
-
   // Headings marked data-split open word by word from under a mask when they reach the screen.
   function initSplit() {
     if (reduce || !canObserve) return;
@@ -422,7 +402,6 @@
     initSpy();
     initHeader();
     initSplashScroll();
-    initCinema();
     initSplit();
     initPointer();
     initRail();

@@ -1170,8 +1170,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .stage-track span { position: absolute; inset: 0 auto 0 0; width: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--gold), var(--teal)); box-shadow: 0 0 14px rgba(255, 201, 54, 0.5); }
 .stage-track.is-pending span { width: 0; }
 .stage-track.is-in span { width: 100%; transition: width 1.8s cubic-bezier(0.4, 0, 0.2, 1); }
-.lit-words .w { opacity: 0.2; transition: opacity 0.25s ease; }
-.lit-words .w.on { opacity: 1; }
+/* Colour, not opacity: iOS Safari leaves paint glitches when many inline spans fade their opacity */
+.lit-words .w { color: rgba(255, 255, 255, 0.2); transition: color 0.25s ease; }
+.lit-words .w.on { color: inherit; }
 /* A faint film grain over the home page, for depth on flat navy */
 .home::after {
   content: "";
@@ -1206,23 +1207,21 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @keyframes intro-mark { from { filter: blur(8px); transform: translateY(18px) scale(0.96); } to { filter: none; transform: none; } }
 @keyframes intro-fuse { to { width: 100%; } }
 
-/* Cinema: the gameplay loop grows from a card to full screen while its section scrolls past */
-.cinema { position: relative; height: 240vh; margin-top: clamp(48px, 6vw, 96px); --p: 1; }
-.cinema-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+/* Cinema: the gameplay loop, full width and full size from the first moment it is seen */
+.cinema { position: relative; margin-top: clamp(48px, 6vw, 96px); --p: 1; }
+.cinema-sticky { position: relative; height: 100vh; height: 100svh; max-height: 62.5vw; min-height: 420px; overflow: hidden; }
 .cinema-frame {
   position: absolute;
   inset: 0;
   overflow: hidden;
   background: #0b0705;
-  clip-path: inset(calc(17% * (1 - var(--p))) calc(18% * (1 - var(--p))) round calc(36px * (1 - var(--p))));
 }
-.cinema-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.16 - 0.16 * var(--p))); }
+.cinema-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cinema-frame::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(0deg, rgba(7, 19, 33, 0.82) 0%, rgba(7, 19, 33, 0.25) 38%, rgba(7, 19, 33, 0) 60%);
-  opacity: calc(0.35 + 0.65 * var(--p));
 }
 .cinema-copy {
   position: absolute;
@@ -1230,8 +1229,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   left: max(var(--gutter), calc((100% - 1600px) / 2));
   right: var(--gutter);
   bottom: clamp(40px, 9vh, 96px);
-  opacity: clamp(0, calc((var(--p) - 0.45) * 2.5), 1);
-  transform: translate3d(0, calc((1 - var(--p)) * 60px), 0);
 }
 .cinema-kicker { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; color: #ffe7a6; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
 .cinema-dot { width: 9px; height: 9px; border-radius: 50%; background: #ff4d2e; box-shadow: 0 0 12px #ff4d2e; animation: cinema-dot 1.6s ease-in-out infinite; }
@@ -1248,16 +1245,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .footer-wordmark { margin: 8px 0 28px; }
 .footer-wordmark svg { display: block; width: 100%; height: auto; overflow: visible; }
 .footer-wordmark text {
-  fill: rgba(255, 201, 54, 0);
-  stroke: rgba(255, 255, 255, 0.16);
-  stroke-width: 1.2;
+  fill: rgba(255, 201, 54, 0.95);
   font-family: var(--display);
   font-size: 150px;
   font-weight: 900;
   font-stretch: 125%;
-  transition: fill 0.6s ease, stroke 0.6s ease;
 }
-.footer-wordmark:hover text { fill: rgba(255, 201, 54, 0.95); stroke: rgba(255, 201, 54, 0); }
 
 /* Pointer polish, only with a precise pointer: magnetic buttons */
 [data-magnetic] { transition: transform 0.5s var(--ease-out); }
@@ -1303,8 +1296,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .game-index-meta { font-size: 0.9375rem; }
   .game-index-go { width: 40px; height: 40px; }
   .spotlight { flex-direction: column; align-items: stretch; margin-top: 120px; }
-  .cinema { height: 180vh; }
-  .cinema-frame { clip-path: inset(calc(30% * (1 - var(--p))) calc(6% * (1 - var(--p))) round calc(24px * (1 - var(--p)))); }
+  .cinema-sticky { height: auto; min-height: 0; max-height: none; aspect-ratio: 4 / 3; }
+  .cinema-copy { bottom: 22px; }
+  .cinema-kicker { margin-bottom: 8px; font-size: 0.75rem; }
+  .cinema-title { font-size: clamp(1.75rem, 8vw, 2.5rem); }
+  /* The heading must always fit: "main mode." never wraps, so the size follows the screen width (an iPhone cut it off) */
+  .splash h1 { font-size: clamp(2rem, calc((100vw - 40px) / 7), 2.875rem); }
   .spotlight-img { position: relative; right: auto; align-self: center; width: auto; height: 340px; margin-top: -110px; }
   .spotlight-ghost { right: auto; left: -0.04em; top: 0; bottom: auto; }
   .spotlight-copy { padding-top: 0; }
@@ -1327,11 +1324,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .button:hover .roll > span { transform: none; }
   .reveal { opacity: 1; transform: none; filter: none; }
   .split .w-in { transform: none; transition: none; }
-  .cinema { height: auto; }
-  .cinema-sticky { position: relative; height: auto; }
-  .cinema-frame { position: relative; width: var(--wrap); margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 28px; clip-path: none; }
-  .cinema-frame video { transform: none; }
-  .cinema-copy { opacity: 1; transform: none; left: var(--gutter); }
   .cinema-dot, .intro { animation: none; }
   [data-magnetic] { transition: none; }
 }
