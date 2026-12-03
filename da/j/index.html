@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Dynamite Arena arkadas odasi davet sayfasi (sosyal katman S1, 2 Aralik 2026).
+       Kaynak: DynamiteArena reposu docs/site/da/j/index.html; sitede /da/j/index.html.
+       Oyun kuruluysa Android baglantiyi dogrudan oyuna verir (App Links); bu sayfa kurulu
+       olmayana kodu ve Play dugmesini gosterir. Izleyici, cerez, dis yazi tipi ve dis istek YOK;
+       kod yalniz sayfada gosterilir, hicbir yere gonderilmez. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Dynamite Arena room invite</title>
+  <meta name="description" content="Join your friend's Dynamite Arena room." />
+  <meta name="theme-color" content="#071321" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Join my Dynamite Arena room!" />
+  <meta property="og:description" content="Tap to open the room in the game." />
+  <meta property="og:image" content="https://mainmodestudio.com/assets/og-dynamitearena.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="/main-mode-studio-logo.png" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 0%, #17325a 0%, #071321 62%);
+      color: #fff7e6; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      padding: 20px;
+    }
+    main {
+      width: 100%; max-width: 460px; text-align: center; background: #101d2e;
+      border: 3px solid #2c3a4c; border-radius: 22px; overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    }
+    .art { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; background: #0b1626; }
+    .body { padding: 22px 22px 26px; }
+    h1 { margin: 0 0 6px; font-size: 28px; font-weight: 900; letter-spacing: 0.01em; }
+    .lead { margin: 0 0 18px; color: #c9d3e0; font-size: 17px; line-height: 1.4; }
+    .code-label { margin: 0; color: #9fb0c6; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+    .code {
+      margin: 6px auto 20px; display: inline-block; padding: 8px 22px; border-radius: 14px;
+      background: #0b1626; border: 2px solid #f2b632; color: #ffd257;
+      font-size: 44px; font-weight: 900; letter-spacing: 0.22em; font-family: ui-monospace, Menlo, Consolas, monospace;
+    }
+    .button {
+      display: block; margin: 0 0 12px; padding: 15px 18px; border-radius: 14px; text-decoration: none;
+      font-size: 19px; font-weight: 900; letter-spacing: 0.02em;
+    }
+    .open { background: #f2b632; color: #2b1402; border-bottom: 4px solid #b7791a; }
+    .play { background: #1f6fe0; color: #ffffff; border-bottom: 4px solid #1348a0; }
+    .steps { margin: 8px 0 0; color: #c9d3e0; font-size: 15px; line-height: 1.5; }
+    .path { color: #ffd257; font-weight: 800; }
+    .broken { color: #ffb4a8; }
+    footer { margin-top: 16px; font-size: 12px; color: #7f8ea3; }
+    footer a { color: #9fb0c6; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="art" src="/assets/og-dynamitearena.jpg" alt="" width="1200" height="630" />
+    <div class="body">
+      <h1 id="title">You're invited!</h1>
+      <p class="lead" id="lead">Your friend wants to play Dynamite Arena with you.</p>
+      <div id="room">
+        <p class="code-label" id="code-label">Room code</p>
+        <div class="code" id="code" translate="no"></div>
+        <a class="button open" id="open" href="#">OPEN IN THE GAME</a>
+      </div>
+      <p class="lead broken" id="broken" hidden>This invite link is broken. Ask your friend for the room code.</p>
+      <a class="button play" id="play" href="https://play.google.com/store/apps/details?id=com.dynamitearena.game">Get the game on Google Play</a>
+      <p class="steps" id="steps"></p>
+      <footer><a href="/products/dynamitearena/">Dynamite Arena</a> · Main Mode Studio</footer>
+    </div>
+  </main>
+  <script>
+    (function () {
+      // Oyunun oda kodu kurali (NetProtocol.normalize_room_code): bosluk ve tire atilir, buyuk harf,
+      // S/Z/B -> 5/2/8; 4 sembol, alfabe CDFGHJKLMNPQRTVWX256789.
+      var ALPHABET = "CDFGHJKLMNPQRTVWX256789";
+      var FOLDS = { S: "5", Z: "2", B: "8" };
+      var PLAY = "https://play.google.com/store/apps/details?id=com.dynamitearena.game";
+      var TEXT = {
+        en: ["You're invited!", "Your friend wants to play Dynamite Arena with you.", "Room code", "OPEN IN THE GAME",
+          "Get the game on Google Play", "No game yet? Install it, open it and go to %s.",
+          "This invite link is broken. Ask your friend for the room code.",
+          "MULTIPLAYER › WITH FRIENDS › JOIN WITH CODE"],
+        tr: ["Davet edildin!", "Arkadaşın seninle Dynamite Arena oynamak istiyor.", "Oda kodu", "OYUNDA AÇ",
+          "Oyunu Google Play'den indir", "Oyun yok mu? İndir, aç ve %s yoluna git.",
+          "Bu davet bağlantısı bozuk. Oda kodunu arkadaşına sor.",
+          "ÇOK OYUNCULU › ARKADAŞLA › KODLA KATIL"],
+        "pt-BR": ["Você foi convidado!", "Seu amigo quer jogar Dynamite Arena com você.", "Código da sala", "ABRIR NO JOGO",
+          "Baixe o jogo no Google Play", "Ainda não tem o jogo? Instale, abra e vá em %s.",
+          "Este link de convite não funciona. Peça o código da sala ao seu amigo.",
+          "MULTIJOGADOR › COM AMIGOS › ENTRAR COM CÓDIGO"],
+        es: ["¡Te invitaron!", "Tu amigo quiere jugar Dynamite Arena contigo.", "Código de sala", "ABRIR EN EL JUEGO",
+          "Descarga el juego en Google Play", "¿Aún no tienes el juego? Instálalo, ábrelo y ve a %s.",
+          "Este enlace de invitación no funciona. Pídele el código de sala a tu amigo.",
+          "MULTIJUGADOR › CON AMIGOS › UNIRSE CON CÓDIGO"],
+        de: ["Du bist eingeladen!", "Dein Freund möchte mit dir Dynamite Arena spielen.", "Raumcode", "IM SPIEL ÖFFNEN",
+          "Hol dir das Spiel bei Google Play", "Noch nicht installiert? Installieren, öffnen und zu %s gehen.",
+          "Dieser Einladungslink funktioniert nicht. Frag deinen Freund nach dem Raumcode.",
+          "MEHRSPIELER › MIT FREUNDEN › MIT CODE BEITRETEN"],
+        fr: ["Tu es invité !", "Ton ami veut jouer à Dynamite Arena avec toi.", "Code du salon", "OUVRIR DANS LE JEU",
+          "Télécharge le jeu sur Google Play", "Pas encore le jeu ? Installe-le, ouvre-le et va dans %s.",
+          "Ce lien d'invitation ne fonctionne pas. Demande le code du salon à ton ami.",
+          "MULTIJOUEUR › ENTRE AMIS › REJOINDRE AVEC UN CODE"],
+        id: ["Kamu diundang!", "Temanmu ingin main Dynamite Arena bersamamu.", "Kode ruang", "BUKA DI GAME",
+          "Dapatkan game-nya di Google Play", "Belum punya game-nya? Pasang, buka, lalu ke %s.",
+          "Tautan undangan ini tidak berfungsi. Minta kode ruang ke temanmu.",
+          "MULTIPEMAIN › DENGAN TEMAN › GABUNG DENGAN KODE"],
+        it: ["Sei stato invitato!", "Il tuo amico vuole giocare a Dynamite Arena con te.", "Codice stanza", "APRI NEL GIOCO",
+          "Scarica il gioco da Google Play", "Non hai ancora il gioco? Installalo, aprilo e vai su %s.",
+          "Questo link di invito non funziona. Chiedi il codice stanza al tuo amico.",
+          "MULTIGIOCATORE › CON AMICI › ENTRA CON CODICE"],
+        ja: ["招待が届きました！", "友達がDynamite Arenaで一緒に遊びたがっています。", "ルームコード", "ゲームで開く",
+          "Google Playでゲームを入手", "まだゲームがない？インストールして開き、%s へ。",
+          "この招待リンクは使えません。友達にルームコードを聞いてね。",
+          "マルチプレイ › フレンドと › コードで参加"],
+        ko: ["초대를 받았어요!", "친구가 Dynamite Arena를 같이 하고 싶어 해요.", "방 코드", "게임에서 열기",
+          "Google Play에서 게임 받기", "아직 게임이 없나요? 설치하고 열어서 %s(으)로 가세요.",
+          "이 초대 링크는 사용할 수 없어요. 친구에게 방 코드를 물어보세요.",
+          "멀티플레이 › 친구와 › 코드로 참가"]
+      };
+
+      function normalize(raw) {
+        var text = String(raw || "").trim().toUpperCase().replace(/[ -]/g, "");
+        if (text.length !== 4) return "";
+        var out = "";
+        for (var i = 0; i < text.length; i++) {
+          var ch = FOLDS[text[i]] || text[i];
+          if (ALPHABET.indexOf(ch) < 0) return "";
+          out += ch;
+        }
+        return out;
+      }
+
+      function pickLanguage() {
+        var wanted = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+        for (var i = 0; i < wanted.length; i++) {
+          var tag = String(wanted[i] || "");
+          if (TEXT[tag]) return tag;
+          var base = tag.split("-")[0].toLowerCase();
+          if (base === "pt") return "pt-BR";
+          if (TEXT[base]) return base;
+        }
+        return "en";
+      }
+
+      var lang = pickLanguage();
+      var t = TEXT[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("title").textContent = t[0];
+      document.getElementById("lead").textContent = t[1];
+      document.getElementById("code-label").textContent = t[2];
+      document.getElementById("open").textContent = t[3];
+      document.getElementById("play").textContent = t[4];
+      var steps = document.getElementById("steps");
+      var parts = t[5].split("%s");
+      steps.textContent = "";
+      steps.appendChild(document.createTextNode(parts[0]));
+      var path = document.createElement("span");
+      path.className = "path";
+      path.textContent = t[7];
+      steps.appendChild(path);
+      steps.appendChild(document.createTextNode(parts[1] || ""));
+
+      var params = new URLSearchParams(window.location.search);
+      var code = normalize(params.get("c"));
+      if (!code) {
+        document.getElementById("room").hidden = true;
+        document.getElementById("broken").textContent = t[6];
+        document.getElementById("broken").hidden = false;
+        return;
+      }
+      document.getElementById("code").textContent = code;
+      // Android'de oyunu acan niyet adresi: oyun kuruluysa ayni davet baglantisiyla acilir (App Links
+      // dogrulamasi beklenmez: paket acikca adlandirilir); kurulu degilse Play sayfasi.
+      var target = "mainmodestudio.com/da/j/?c=" + code;
+      var open = document.getElementById("open");
+      if (/Android/i.test(navigator.userAgent)) {
+        open.href = "intent://" + target + "#Intent;scheme=https;package=com.dynamitearena.game;S.browser_fallback_url="
+          + encodeURIComponent(PLAY) + ";end";
+      } else {
+        open.hidden = true;
+      }
+    })();
+  </script>
+</body>
+</html>

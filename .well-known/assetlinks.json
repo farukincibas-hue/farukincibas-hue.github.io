@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.dynamitearena.game",
+      "sha256_cert_fingerprints": [
+        "B4:D7:C1:07:D0:96:0B:BE:8C:FE:8A:C4:A0:AE:1E:89:AC:C7:EF:D3:11:6F:9D:22:88:63:43:65:47:90:87:68",
+        "58:75:D9:F8:18:9C:90:31:00:41:73:A0:45:FA:B7:14:25:BC:EE:FD:6B:B6:86:1B:F8:85:3E:F2:56:A2:33:40"
+      ]
+    }
+  }
+]
