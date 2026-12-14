@@ -32,6 +32,10 @@ under `/dynamitearena-legal/`, served at the same kind of address. Their source 
 (`docs/legal/`); edit there first, then copy here. The game links to both addresses
 (`scripts/core/app_links.gd`), so never rename or move them.
 
+Bloodrome's privacy pages (`index.html`, `privacy-policy.html`, `privacy-policy-tr.html`) live under
+`/bloodrome-legal/`. Their source is the game repo (`docs/legal/`); edit there first, then copy here. The game
+shows the address `mainmodestudio.com/bloodrome-legal`, so never rename or move it.
+
 ## Rules that keep the site from breaking as the catalog grows
 
 - The homepage is a **studio page** with one `.game-feature` block per game: status chip,
