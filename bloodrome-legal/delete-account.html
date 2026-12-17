@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bloodrome — Delete Your Cloud Save</title>
+    <style>
+      :root { color-scheme: light dark; --bg: #1a1426; --text: #f2e6d0; --muted: #b9a98f; --accent: #f2c14e; --line: rgba(255, 255, 255, 0.12); --link: #8fd0d6; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+      main { max-width: 720px; margin: 0 auto; padding: 48px 22px 80px; }
+      h1 { font-size: 30px; margin: 0 0 6px; }
+      h2 { font-size: 21px; margin: 36px 0 8px; color: var(--accent); }
+      a { color: var(--link); }
+      li { margin: 6px 0; }
+      .muted { color: var(--muted); font-size: 15px; }
+      .box { border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+      footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Delete your Bloodrome cloud save</h1>
+      <p class="muted">Bloodrome by Main Mode Studio (Ömer Faruk İncibaş) · Updated: 17 December 2026</p>
+      <p>Bloodrome does not require an account, password or email address. If you optionally connected <strong>Google Play Games</strong> in Settings to back up your gladiator, you can disconnect at any time and ask us to delete your cloud backup from our server.</p>
+
+      <h2>1. Disconnect in the game (Ayarlar)</h2>
+      <ol>
+        <li>Open Bloodrome and tap <strong>Settings</strong> (the gear icon).</li>
+        <li>Find the <strong>Play Games</strong> row and tap <strong>Disconnect</strong> (<strong>Bağı kes</strong>).</li>
+        <li>Confirm. Your device session token is revoked and new progress is no longer uploaded.</li>
+      </ol>
+
+      <h2>2. Request full deletion by email (E-posta ile silme)</h2>
+      <div class="box">
+        <strong>To:</strong> <a href="mailto:farukincibas@gmail.com?subject=Bloodrome%20cloud%20save%20deletion">farukincibas@gmail.com</a><br />
+        <strong>Subject:</strong> Bloodrome cloud save deletion<br />
+        <strong>Include:</strong> your gladiator's name, approximate level, and when you last played or backed up.
+      </div>
+      <p>Because we store only a keyed one-way hash (HMAC) of your Play Games player ID — never your name or email — these details help us locate and verify the backup before removing it. We answer within 30 days, usually much sooner.</p>
+
+      <h2>3. What is deleted vs. kept</h2>
+      <ul>
+        <li><strong>Deleted:</strong> your cloud backup record (gladiator name, appearance, level, progress, items, gold), active session tokens, and the keyed hash linking them to Google Play Games.</li>
+        <li><strong>On your phone:</strong> your local save remains until you uninstall Bloodrome.</li>
+        <li><strong>Purchase records:</strong> if you made an in-app purchase, the one-way hashed purchase token, product code and delivery/refund status may be retained without linking to your name or email where tax, refund or fraud-prevention rules require it.</li>
+        <li><strong>At Google:</strong> your Google Play Games profile is managed by Google. You can delete this game's Play Games data at <a href="https://play.google.com/games/profile">play.google.com/games/profile</a>.</li>
+      </ul>
+
+      <footer class="muted">Main Mode Studio · <a href="privacy-policy.html">Privacy Policy (EN)</a> · <a href="privacy-policy-tr.html">Gizlilik Politikası (TR)</a></footer>
+    </main>
+  </body>
+</html>

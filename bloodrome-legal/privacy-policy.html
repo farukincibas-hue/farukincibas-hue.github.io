@@ -20,14 +20,14 @@
   <body>
     <main>
       <h1>Bloodrome Privacy Policy</h1>
-      <p class="muted">Effective: 16 December 2026 · <a href="privacy-policy-tr.html">Türkçe</a></p>
-      <p>In short: Bloodrome has no accounts and never asks for your name, email or age. Ads play only when you choose to watch one, and they are not chosen for you personally. We collect game statistics that do not name you, to make the game better. You can turn this off in the game's <strong>Settings</strong>.</p>
+      <p class="muted">Effective: 17 December 2026 · <a href="privacy-policy-tr.html">Türkçe</a></p>
+      <p>In short: Bloodrome never asks for your name, email or age. Connecting Google Play Games to back up your save is optional. Ads play only when you choose to watch one, and they are not chosen for you personally. In-app purchases are processed by Google Play. We collect game statistics that do not name you, to make the game better; you can turn these off in <strong>Settings</strong>.</p>
 
       <h2>1. Who we are</h2>
       <p>The data controller is Ömer Faruk İncibaş (Main Mode Studio), the developer of Bloodrome.<br />Email: <a href="mailto:farukincibas@gmail.com">farukincibas@gmail.com</a></p>
 
       <h2>2. What stays on your phone</h2>
-      <p>Your gladiator's name and look, your progress, gold, items and settings are kept only on your phone. They are never sent to us. Uninstalling the game deletes them.</p>
+      <p>Unless you connect Google Play Games, your gladiator's name and look, your progress, gold, items and settings stay only on your phone and are never sent to us. Uninstalling the game deletes the local copy.</p>
 
       <h2>3. Game statistics we collect</h2>
       <ul>
@@ -50,18 +50,26 @@
       <p>Once it runs, Google receives your internet address (which can give an approximate location), what you do with the ad (opening, tapping, watching), performance and crash information, and an app set number Google gives our apps on your phone. Google uses these to show and measure ads and to prevent fraud. We removed the advertising ID from the game. Ads are not personalised and are limited to content suitable for ages 13 and up.</p>
       <p>In the European Economic Area, the United Kingdom and Switzerland, Google asks for your permission the first time you press an ad button. You can change your answer in <strong>Settings</strong>, under <strong>Ad choices</strong>. You can play the whole game without watching a single ad. More: <a href="https://policies.google.com/technologies/ads">How Google uses information in ads</a>.</p>
 
-      <h2>7. Who sees it and how long it is kept</h2>
-      <p>We see the statistics, and Google processes them for us. Google's servers may be in other countries. Records are kept for up to 14 months and then deleted. More: <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://firebase.google.com/support/privacy">Privacy in Firebase</a>.</p>
+      <h2>7. In-app purchases</h2>
+      <p>All purchases are handled by Google Play. We never see or receive your card, billing address or Google account details.</p>
+      <p>The Ad-Free Pack is checked on your phone through Google Play. For the Starter Pack and gold packs, your phone sends Google Play's purchase token and a random installation number over HTTPS (TLS) to our verification server (<code>bloodrome.mainmodestudio.com</code>, hosted on OVHcloud in Europe) so we can verify the purchase with Google Play, grant the item once, enforce a monthly spending cap and process refunds. On our server we store a one-way hash (SHA-256) of the purchase token, the product code, the random installation number, the amount/currency bucket and the delivery or refund status for accounting, support and fraud prevention.</p>
+
+      <h2>8. Optional cloud save (Google Play Games)</h2>
+      <p>You can play without ever signing in. If you tap <strong>Connect</strong> under <strong>Play Games</strong> in <strong>Settings</strong>, your phone sends a one-time Google Play Games sign-in code over HTTPS to our server (<code>bloodrome.mainmodestudio.com</code>). Our server verifies the code with Google, discards the Google access token immediately, and stores only a keyed one-way hash (HMAC) of your Play Games player ID — never your name, email or raw player ID — together with a copy of your save file (gladiator name, appearance, level, progress, items and gold) and a random session token so your save can be restored on another phone.</p>
+      <p>We do not use Google Play's Saved Games storage; your backup lives on our server. To stop backing up at any time, open <strong>Settings</strong> and tap <strong>Disconnect</strong>. To ask for deletion of your cloud save copy, see <a href="delete-account.html">Delete your cloud save</a> or email us. Google Play Games' own SDK may collect diagnostics, analytics and your player ID under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+
+      <h2>9. Who sees it and how long it is kept</h2>
+      <p>We see the statistics, and Google processes them for us. Google's servers may be in other countries. Analytics records are kept for up to 14 months and then deleted. Cloud save backups stay on our EU server until you request deletion or stop using them. Purchase verification records are kept only as long as needed for refunds, fraud prevention and legal/tax obligations. More: <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://firebase.google.com/support/privacy">Privacy in Firebase</a>.</p>
       <p>If you install the game from Google Play, Google keeps install and crash numbers under its own rules and shows them to us as totals.</p>
 
-      <h2>8. Your rights</h2>
-      <p>You can ask whether we hold data about you, ask for information, correction or deletion, or object. Write to the address above; we answer within 30 days. The records do not contain your name, so we usually cannot tell which ones are yours. Uninstalling the game also deletes the random number, so new records cannot be matched to old ones. You may also complain to your local data protection authority.</p>
+      <h2>10. Your rights</h2>
+      <p>You can ask whether we hold data about you, ask for information, correction or deletion, or object. Write to the address above (or see <a href="delete-account.html">Delete your cloud save</a>); we answer within 30 days. Analytics records do not contain your name, so we usually cannot match them to you; uninstalling deletes the random analytics number. You may also complain to your local data protection authority.</p>
 
-      <h2>9. Age</h2>
+      <h2>11. Age</h2>
       <p>Bloodrome is for players aged 13 and over. It is not made for younger children.</p>
 
-      <h2>10. Changes</h2>
-      <p>If something new arrives, such as online play or purchases, this page is updated before that version is released and its date changes.</p>
+      <h2>12. Changes</h2>
+      <p>If something new arrives, such as online play or leagues, this page is updated before that version is released and its date changes.</p>
       <footer class="muted">Main Mode Studio</footer>
     </main>
   </body>
