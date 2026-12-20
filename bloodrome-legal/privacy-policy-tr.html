@@ -20,14 +20,14 @@
   <body>
     <main>
       <h1>Bloodrome Gizlilik Politikası</h1>
-      <p class="muted">Yürürlük: 17 Aralık 2026 · <a href="privacy-policy.html">English</a></p>
-      <p>Kısası: Bloodrome adını, e-postanı ya da yaşını sormaz. Kaydını yedeklemek için Google Play Games bağlamak isteğe bağlıdır. Reklam yalnız sen istersen açılır ve sana özel seçilmez. Uygulama içi satın almaları Google Play işler. Oyunu iyileştirmek için adsız oyun istatistiği toplarız; bunu <strong>Ayarlar</strong> penceresinden kapatabilirsin.</p>
+      <p class="muted">Yürürlük: 21 Aralık 2026 · <a href="privacy-policy.html">English</a></p>
+      <p>Kısası: Bloodrome adını, e-postanı ya da yaşını sormaz. Kaydını yedeklemek için Google Play Games bağlamak isteğe bağlıdır. Reklam yalnız sen istersen açılır ve sana özel seçilmez. Uygulama içi satın almaları Google Play işler. Arkadaş düellosunda gladyatörün arena sunucumuz üzerinden arkadaşına gider; sunucu düelloyu saklamaz. Oyunu iyileştirmek için adsız oyun istatistiği toplarız; bunu <strong>Ayarlar</strong> penceresinden kapatabilirsin.</p>
 
       <h2>1. Biz kimiz</h2>
       <p>Veri sorumlusu Ömer Faruk İncibaş (Main Mode Studio), Bloodrome'un geliştiricisi.<br />E-posta: <a href="mailto:farukincibas@gmail.com">farukincibas@gmail.com</a></p>
 
       <h2>2. Telefonunda kalanlar</h2>
-      <p>Google Play Games bağlamadığın sürece gladyatörünün adı ve görünüşü, ilerlemen, altının, eşyaların ve ayarların yalnız telefonunda durur, bize gelmez. Oyunu kaldırınca yerel kopya silinir.</p>
+      <p>Google Play Games bağlamadığın sürece gladyatörünün adı ve görünüşü, ilerlemen, altının, eşyaların ve ayarların yalnız telefonunda saklanır. Arkadaş düellosunda sunucumuza ne gittiği 9. bölümde. Oyunu kaldırınca yerel kopya silinir.</p>
 
       <h2>3. Topladığımız oyun istatistikleri</h2>
       <ul>
@@ -58,18 +58,25 @@
       <p>Hiç oturum açmadan oynayabilirsin. <strong>Ayarlar</strong>'da <strong>Play Games</strong> altından <strong>Bağlan</strong>'a basarsan telefonun, tek kullanımlık Google Play Games giriş kodunu HTTPS üzerinden sunucumuza (<code>bloodrome.mainmodestudio.com</code>) gönderir. Sunucumuz kodu Google ile doğrular, Google erişim jetonunu hemen atar ve yalnızca Play Games oyuncu kimliğinin anahtarlı tek yönlü özetini (HMAC) — adını, e-postanı ya da ham kimliğini değil — kayıt dosyanın kopyasıyla (gladyatör adı, görünüş, seviye, ilerleme, eşyalar, altın) ve rastgele bir oturum jetonuyla birlikte saklar.</p>
       <p>Google Play'in kendi Kaydedilmiş Oyunlar hizmetini açmayız; yedeğin bizim sunucumuzda durur. İstediğin zaman <strong>Ayarlar</strong> → <strong>Bağı kes</strong> ile yedeklemeyi durdurabilirsin. Buluttaki yedek kopyanın tamamen silinmesi için <a href="delete-account.html">Bulut yedeğini silme</a> sayfasına bakabilir ya da bize e-posta atabilirsin. Google Play Games SDK'sının kendi topladığı teşhis, analiz ve oyuncu kimliği verileri <a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a>'na tabidir.</p>
 
-      <h2>9. Kimler görür, ne kadar saklanır</h2>
+      <h2>9. Arkadaş düellosu</h2>
+      <ul>
+        <li>Arkadaş düellosunda telefonun, gladyatörünün adını, görünüşünü, seviyesini, statlarını, takılı eşyalarını ve heybesini şifreli bağlantıyla (WSS/TLS) arena sunucumuza (<code>bloodrome.mainmodestudio.com</code>, Avrupa'daki OVHcloud sunucusu) gönderir; dövüş orada oynanır. Bunlarla birlikte oyunun sürümü ve düelloya ilk girişinde telefonunun ürettiği rastgele bir oyuncu numarası gider. Adın, e-postan ya da Google kimliğin gitmez.</li>
+        <li>Aynı odadaki arkadaşın gladyatörünün adını, görünüşünü, seviyesini, statlarını, eşyalarını ve heybesini görür; sen de onunkini. Rastgele oyuncu numaran ona gösterilmez. Düello ödülsüzdür.</li>
+        <li>Sunucu düelloyu diske yazmaz. Oda, iki gladyatörün bilgileri ve aradaki skor yalnız bellekte durur; ikiniz de odadan çıkınca ya da odada 15 dakika hiçbir şey yapılmayınca silinir. Oda kodu tahminini ve aynı yerden gelen fazla bağlantıyı sınırlamak için oyuncu numaran ve internet adresin de yalnız bellekte tutulur: bağlantı sürdükçe, yanlış bir kod denemesinden sonra en çok 10 dakika. Sunucu günlüğüne yalnız adsız sayılar yazılır (bir dövüşün başladığı, bittiği ve kaç tur sürdüğü); oyuncu numarası, ad ya da internet adresi yazılmaz.</li>
+      </ul>
+
+      <h2>10. Kimler görür, ne kadar saklanır</h2>
       <p>İstatistikleri biz ve bizim adımıza işleyen Google görür. Google'ın sunucuları yurt dışında olabilir. Analiz kayıtları en çok 14 ay saklanır, sonra silinir. Bulut yedekleri silme isteğine kadar Avrupa'daki sunucumuzda kalır. Satın alma doğrulama kayıtları yalnız iade, sahteciliği önleme ve yasal/vergi yükümlülüklerinin gerektirdiği süre boyunca saklanır. Sunucu arızasında satın almalar ve bulut yedekleri kaybolmasın diye sunucu veritabanımızın şifreli bir kopyası yurt dışında Backblaze B2'ye (Kanada; AB'nin yeterlilik kararı olan bir ülke) gönderilir. Kopya sunucumuzdan çıkmadan şifrelenir, Backblaze içeriğini okuyamaz; her kopya en geç 30 gün içinde kendiliğinden silinir. Bu yüzden silme isteğinden sonra verin yedeklerden de en geç 30 gün içinde kalkar. Ayrıntı: <a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a>, <a href="https://firebase.google.com/support/privacy">Firebase'de gizlilik</a>.</p>
       <p>Oyunu Google Play'den indirirsen Google, indirme ve çökme sayılarını kendi kurallarıyla tutar ve bize toplu olarak gösterir.</p>
 
-      <h2>10. Haklarını nasıl kullanırsın</h2>
+      <h2>11. Haklarını nasıl kullanırsın</h2>
       <p>KVKK'nın 11. maddesine göre verinin işlenip işlenmediğini öğrenebilir, bilgi, düzeltme ya da silme isteyebilir, işlemeye itiraz edebilirsin. Yukarıdaki adrese yaz (veya <a href="delete-account.html">Bulut yedeğini silme</a> sayfasına bak); en geç 30 gün içinde cevap veririz. Analiz kayıtlarında adın olmadığı için çoğu zaman seninle eşleştiremeyiz; oyunu kaldırmak rastgele analiz numarasını siler. Cevabımız yeterli gelmezse Kişisel Verileri Koruma Kurulu'na şikâyet edebilirsin.</p>
 
-      <h2>11. Yaş</h2>
+      <h2>12. Yaş</h2>
       <p>Bloodrome 18 yaş ve üzeri yetişkin oyuncular içindir. Çocuklara ve reşit olmayanlara yönelik değildir.</p>
 
-      <h2>12. Değişiklikler</h2>
-      <p>Oyuna çevrimiçi oyun ya da lig gibi yeni bir şey gelirse bu sayfa o sürümden önce güncellenir ve tarihi değişir.</p>
+      <h2>13. Değişiklikler</h2>
+      <p>Oyuna lig gibi yeni bir çevrimiçi özellik gelirse bu sayfa o sürümden önce güncellenir ve tarihi değişir.</p>
       <footer class="muted">Main Mode Studio</footer>
     </main>
   </body>
