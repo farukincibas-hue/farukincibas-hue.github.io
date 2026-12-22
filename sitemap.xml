@@ -46,6 +46,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mainmodestudio.com/products/wealthbound/" />
   </url>
   <url>
+    <loc>https://mainmodestudio.com/products/bloodrome/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mainmodestudio.com/products/bloodrome/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mainmodestudio.com/tr/products/bloodrome/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mainmodestudio.com/products/bloodrome/" />
+  </url>
+  <url>
+    <loc>https://mainmodestudio.com/tr/products/bloodrome/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mainmodestudio.com/products/bloodrome/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mainmodestudio.com/tr/products/bloodrome/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mainmodestudio.com/products/bloodrome/" />
+  </url>
+  <url>
     <loc>https://mainmodestudio.com/press/</loc>
     <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mainmodestudio.com/press/" />

@@ -542,6 +542,22 @@ h1, h2, h3, h4, p, li, dt, dd, blockquote { overflow-wrap: break-word; }
   background: var(--card);
   scroll-snap-align: start;
 }
+/* Four cards share the row instead of leaving a gap on the right */
+.hero-rail-four .hero-card { display: flex; flex: 1 0 220px; flex-direction: column; }
+.hero-rail-four .hero-card div { display: flex; flex: 1; flex-direction: column; }
+/* The quotes line up at the bottom however long the text above them is */
+.hero-rail-four .hero-card h4 + p { margin-bottom: 14px; }
+/* These cards are read, so on small screens they stack instead of hiding in a sideways scroll */
+@media (max-width: 940px) {
+  .hero-rail-four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+}
+@media (max-width: 720px) {
+  .hero-rail-four { grid-template-columns: minmax(0, 1fr); }
+  .hero-rail-four .hero-card { flex-direction: row; }
+  .hero-rail-four .hero-card img { flex: 0 0 38%; width: 38%; height: auto; aspect-ratio: auto; object-position: 50% 0; }
+}
+.hero-card .hero-role { margin: 0 0 4px; color: var(--hero); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.hero-card .hero-quote { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink); font-family: var(--display); font-size: 0.9375rem; font-weight: 700; }
 .hero-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 8%; background: var(--tint, rgba(255, 255, 255, 0.06)); }
 .tint-gold { --tint: rgba(255, 184, 56, 0.2); --hero: #ffb838; }
 .tint-blue { --tint: rgba(107, 168, 255, 0.2); --hero: #6ba8ff; }
@@ -946,6 +962,7 @@ h1, h2, h3, h4, p, li, dt, dd, blockquote { overflow-wrap: break-word; }
 }
 .game-index-dynamite { --row-accent: #ffb238; --row-glow: rgba(255, 122, 26, 0.16); }
 .game-index-wealth { --row-accent: #3ddc93; --row-glow: rgba(46, 204, 130, 0.14); }
+.game-index-blood { --row-accent: #ff6b52; --row-glow: rgba(226, 52, 44, 0.18); }
 .game-index-num { grid-area: num; color: var(--muted-2); font-family: var(--display); font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.08em; }
 .game-index-row img { grid-area: icon; width: 56px; height: 56px; border-radius: 15px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); transition: transform 0.5s var(--ease-out); }
 .game-index-name { grid-area: name; overflow-wrap: anywhere; color: var(--ink); font-family: var(--display); font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; transition: color 0.3s ease; }
@@ -987,12 +1004,22 @@ h1, h2, h3, h4, p, li, dt, dd, blockquote { overflow-wrap: break-word; }
     radial-gradient(35% 30% at 90% 72%, rgba(255, 201, 54, 0.1), rgba(255, 201, 54, 0) 70%),
     linear-gradient(180deg, var(--bg) 0%, #06231d 18%, #06231d 82%, var(--bg) 100%);
 }
+.world-blood {
+  --accent: #ff6b52;
+  background:
+    radial-gradient(55% 45% at 22% 32%, rgba(226, 52, 44, 0.32), rgba(226, 52, 44, 0) 70%),
+    radial-gradient(40% 35% at 92% 76%, rgba(150, 70, 190, 0.2), rgba(150, 70, 190, 0) 70%),
+    linear-gradient(180deg, var(--bg) 0%, #230a12 18%, #230a12 82%, var(--bg) 100%);
+}
 .world .game-tagline { color: var(--accent); }
 .world .game-copy { font-size: 1.125rem; }
 /* Inside a world the feature points are an open list, not a grid of boxes */
 .world .feature-tiles { gap: 22px 32px; }
 .world .feature-tiles li { padding: 18px 0 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.14); border-radius: 0; background: none; }
 .world-dynamite .feature-tiles li { border-top-color: rgba(255, 178, 56, 0.3); }
+.world-blood .feature-tiles li { border-top-color: rgba(255, 107, 82, 0.32); }
+.world-blood .device-main { box-shadow: 0 40px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 107, 82, 0.35), 0 0 110px rgba(226, 52, 44, 0.4); }
+.world-blood .tagline-kinetic span:nth-child(3) { color: var(--accent); }
 .world .feature-tiles h4 { font-family: var(--display); font-size: 1.0625rem; font-weight: 750; }
 .world .feature-tiles p { font-size: 0.9375rem; }
 .world-wealth .step-num { background: rgba(4, 30, 24, 0.7); border-color: rgba(143, 240, 192, 0.2); }
@@ -1255,6 +1282,11 @@ h1, h2, h3, h4, p, li, dt, dd, blockquote { overflow-wrap: break-word; }
 .cinema-kicker { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; color: #ffe7a6; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
 .cinema-dot { width: 9px; height: 9px; border-radius: 50%; background: #ff4d2e; box-shadow: 0 0 12px #ff4d2e; animation: cinema-dot 1.6s ease-in-out infinite; }
 .cinema-title { max-width: 11em; color: var(--ink); font-family: var(--display); font-size: clamp(2.5rem, 6.4vw, 7rem); font-weight: 900; letter-spacing: -0.04em; line-height: 0.92; text-shadow: 0 6px 40px rgba(0, 0, 0, 0.45); }
+/* Bloodrome's move buttons sit at the bottom left of the picture, so nothing big is laid over it:
+   only the small label, on the edge that fades into the page */
+.cinema-plain .cinema-frame::after { display: none; }
+.cinema-plain .cinema-copy { bottom: clamp(6px, 1.2vw, 24px); }
+.cinema-plain .cinema-kicker { margin-bottom: 0; text-shadow: 0 1px 10px var(--bg), 0 0 3px var(--bg); }
 .cinema + .world { padding-top: clamp(72px, 9vw, 140px); }
 @keyframes cinema-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 

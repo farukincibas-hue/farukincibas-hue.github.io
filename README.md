@@ -15,7 +15,7 @@ assets/home.js              Home page motion: fuse, embers, reveals, counters, h
 assets/<product>-*.webp     Product imagery (icon, feature graphic, screenshots, key art)
 assets/<product>-loop-*.*   Short muted gameplay loops (WebM + MP4 + poster), each under 1.5 MB
 assets/<product>-voice-*.mp3  Hero voice lines copied from the game (see "Adding a DynamiteArena hero")
-products/<slug>/index.html  One page per released product
+products/<slug>/index.html  One page per product; Bloodrome's is up before its release
 press/index.html            Press kit: studio facts, game factsheets, downloadable images
 app-ads.txt                 AdMob verification — do not rename or move
 googlead7d1987f472b081.html Google Search Console ownership check — do not rename, move or delete
@@ -49,9 +49,9 @@ shows the address `mainmodestudio.com/bloodrome-legal`, so never rename or move 
   Inter (variable, optical size 14–32, weight 400–700) for text. Never add a `<style>` block or a `style=""` attribute;
   add a reusable class to the stylesheet instead.
 - On the homepage each game's `.game-feature` sits in its own full-width `.world` band
-  (`.world-dynamite`, `.world-wealth`): its own background light and `--accent`. A band fades in
+  (`.world-dynamite`, `.world-wealth`, `.world-blood`): its own background light and `--accent`. A band fades in
   from and out to the page navy, so bands can follow each other in any order. A new game gets a
-  new `.world-<name>` class next to those two.
+  new `.world-<name>` class next to those three.
 - Motion is an enhancement. `assets/home.js` adds it through `data-*` hooks (`data-reveal`,
   `data-reveal-group`, `data-split`, `data-count`, `data-lit-words`, `data-burst`, `data-loop`,
   `data-cinema`); without the script, or with "reduce motion" on, every section shows its final
@@ -109,6 +109,22 @@ shows the address `mainmodestudio.com/bloodrome-legal`, so never rename or move 
    add ratings, review counts or download numbers that the page does not show.
 9. **Check** — every width in the checklist below, every link, and that the new page has no
    `<style>` block, no `style=""` attribute and no hardcoded color outside `site.css`.
+
+### A game that is not out yet
+
+Bloodrome (closed test since 15 December 2026) is on the site before its release:
+
+- `chip-test` instead of `chip-live`, no store button and no release date; the main button is YouTube.
+- Its images show no blood, and its age line (18+) stands next to its name: the same pages show a PEGI 3 game.
+- No `offers`, `installUrl` or `datePublished` in its structured data, and no press kit entry yet.
+
+The homepage has a second gameplay loop above the Bloodrome band. The game's words show in it, so it comes in two
+languages: `bloodrome-loop-whirlwind-en-*` and `-tr-*`, 6.4 seconds each, encoded like the DynamiteArena loop below.
+It was recorded from the game itself (Godot `--write-movie`, 1920x1080, 30 fps, commit `5e3cb7e2`) with the game's own
+blood setting off: a heavy sword hit at the Bridge Road ring, then the Whirlwind against Indigo Bora.
+
+On release day: store buttons and `chip-live` (home, product page), the "Live" stage, the "Games live" number,
+the FAQ's "Both games" lines, the `offers` block, the Google Play link in every footer and a press kit entry, in both languages.
 
 ### Landscape games
 
