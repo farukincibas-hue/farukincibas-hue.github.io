@@ -20,21 +20,22 @@
   <body>
     <main>
       <h1>Bloodrome Privacy Policy</h1>
-      <p class="muted">Effective: 21 December 2026 · <a href="privacy-policy-tr.html">Türkçe</a></p>
-      <p>In short: Bloodrome never asks for your name, email or age. Connecting Google Play Games to back up your save is optional. Ads play only when you choose to watch one, and they are not chosen for you personally. In-app purchases are processed by Google Play. In a friend duel your gladiator reaches your friend through our arena server; the server does not keep the duel. We collect game statistics that do not name you, to make the game better; you can turn these off in <strong>Settings</strong>.</p>
+      <p class="muted">Effective: 22 December 2026 · <a href="privacy-policy-tr.html">Türkçe</a></p>
+      <p>In short: Bloodrome never asks for your name, email or age. Connecting Google Play Games to back up your save is optional. Ads play only when you choose to watch one, and they are not chosen for you personally. In-app purchases are processed by Google Play. In a friend duel your gladiator reaches your friend through our arena server; the server does not keep the duel, it only writes an anonymous fight line. If you enter the league, other players also see your gladiator's name, appearance and power. We collect game statistics that do not name you, to make the game better; you can turn off what your phone sends in <strong>Settings</strong>.</p>
 
       <h2>1. Who we are</h2>
       <p>The data controller is Ömer Faruk İncibaş (Main Mode Studio), the developer of Bloodrome.<br />Email: <a href="mailto:info@mainmodestudio.com">info@mainmodestudio.com</a></p>
 
       <h2>2. What stays on your phone</h2>
-      <p>Unless you connect Google Play Games, your gladiator's name and look, your progress, gold, items and settings are stored only on your phone. Section 9 says what goes to our server in a friend duel. Uninstalling the game deletes the local copy.</p>
+      <p>Unless you connect Google Play Games, your gladiator's name and look, your progress, gold, items and settings are stored only on your phone. Section 9 says what goes to our server in a friend duel, and section 10 what goes there in the league. Uninstalling the game deletes the local copy.</p>
 
       <h2>3. Game statistics we collect</h2>
       <ul>
-        <li>Which screens are opened, and first steps (such as creating a gladiator or spending points).</li>
-        <li>Fights: which rival, which attempt, your gladiator's level, the result, number of turns, length, and leaving early.</li>
+        <li>Which screens are opened, and first steps (such as creating a gladiator, spending points or entering the league for the first time).</li>
+        <li>Fights: which rival, which attempt, your gladiator's level, the result, number of turns, length, and leaving early. For league fights and friend duels we do not send who the rival was; we send whether it was a league fight or a duel, whether the connection dropped, and in the league, which league you were in and whether you moved up, stayed or dropped after the fight.</li>
         <li>Shops: which shop, how many items were bought, how much game gold was spent and is left.</li>
-        <li>Reward ads: where in the game one was opened and whether it was watched to the end.</li>
+        <li>Reward ads: where in the game an offer was shown, whether the ad was opened and whether it was watched to the end.</li>
+        <li>Market: which product you chose to buy with real money and what happened (bought, payment pending, cancelled, already owned or failed). Your payment details and purchase code are not sent.</li>
       </ul>
       <p>We collect these with Google Analytics for Firebase. Google adds: a random number created when the game is installed, your phone model, Android version, language, the game version, when and for how long you play, and an approximate location (country, city) worked out from your internet address.</p>
       <p><strong>We do not collect</strong> your real name, your gladiator's name, email, phone number, age, exact location, contacts, photos or advertising ID.</p>
@@ -43,7 +44,7 @@
       <p>Only to improve the game: which rival is too hard, where players give up. We do not use these statistics for ads and we do not sell them. Our legal basis is our legitimate interest in improving the game.</p>
 
       <h2>5. How to turn it off</h2>
-      <p>Tap the gear on the home screen and switch off <strong>Game statistics</strong>. Collection stops at once and the game carries on as before. We do not collect statistics in the European Economic Area, the United Kingdom or Switzerland, so the switch is not shown there.</p>
+      <p>Tap the gear on the home screen and switch off <strong>Game statistics</strong>. The statistics your phone sends to Google stop at once and the game carries on as before. In the European Economic Area, the United Kingdom and Switzerland your phone sends no statistics to Google, so the switch is not shown there. The switch does not cover the anonymous fight line our arena server writes for online fights (section 9).</p>
 
       <h2>6. Ads</h2>
       <p>No ad ever starts by itself. If you press a reward button (get back up, double your gold, a free fortune reading), Google AdMob shows a short ad. The ad software does not run at all until you beat the first champion.</p>
@@ -52,7 +53,7 @@
 
       <h2>7. In-app purchases</h2>
       <p>All purchases are handled by Google Play. We never see or receive your card, billing address or Google account details.</p>
-      <p>The Ad-Free Pack is checked on your phone through Google Play. For the Starter Pack and gold packs, your phone sends Google Play's purchase token and a random installation number over HTTPS (TLS) to our verification server (<code>bloodrome.mainmodestudio.com</code>, hosted on OVHcloud in Europe) so we can verify the purchase with Google Play, grant the item once, enforce a monthly spending cap and process refunds. On our server we store a one-way hash (SHA-256) of the purchase token, the product code, the random installation number, the amount/currency bucket and the delivery or refund status for accounting, support and fraud prevention.</p>
+      <p>The Ad-Free Pack is checked on your phone through Google Play. For the Starter Pack and gold packs, your phone sends Google Play's purchase token and a random installation number over HTTPS (TLS) to our verification server (<code>bloodrome.mainmodestudio.com</code>, hosted on OVHcloud in Europe) so we can verify the purchase with Google Play, grant the item once and process refunds. On our server we store a one-way hash (SHA-256) of the purchase token, the product code, the Google Play order number, the product's approximate price in euros, the time of the purchase, the random installation number and the delivery or refund status for accounting, support and fraud prevention. We erase the token itself once delivery, cancellation or refund is complete; if you have paid but the item has not reached your phone yet, we keep it until delivery so that we can give you the item.</p>
 
       <h2>8. Optional cloud save (Google Play Games)</h2>
       <p>You can play without ever signing in. If you tap <strong>Connect</strong> under <strong>Play Games</strong> in <strong>Settings</strong>, your phone sends a one-time Google Play Games sign-in code over HTTPS to our server (<code>bloodrome.mainmodestudio.com</code>). Our server verifies the code with Google, discards the Google access token immediately, and stores only a keyed one-way hash (HMAC) of your Play Games player ID — never your name, email or raw player ID — together with a copy of your save file (gladiator name, appearance, level, progress, items and gold) and a random session token so your save can be restored on another phone.</p>
@@ -62,21 +63,32 @@
       <ul>
         <li>In a friend duel your phone sends your gladiator's name, appearance, level, stats, equipped items and satchel over an encrypted connection (WSS/TLS) to our arena server (<code>bloodrome.mainmodestudio.com</code>, an OVHcloud server in Europe), where the fight is played. The game version and a random player number, made by your phone the first time you enter a duel, go with them. Your name, email and Google ID do not.</li>
         <li>Your friend in the same room sees your gladiator's name, appearance, level, stats, items and satchel, and you see theirs. Your random player number is not shown to them. Duels give no rewards.</li>
-        <li>The server never writes a duel to disk. The room, both gladiators' details and the score between you are kept only in memory and are deleted when you both leave the room or after 15 minutes with nothing happening in it. To limit room-code guessing and too many connections from one place, your player number and internet address are also kept only in memory: while you are connected, and for at most 10 minutes after a wrong code. The server log gets only anonymous counts (that a fight started, ended and how many turns it took); no player number, name or internet address is written.</li>
+        <li>The room, both gladiators' details and the score between you are kept only in the server's memory and are deleted when you both leave the room or after 15 minutes with nothing happening in it. To limit room-code guessing and too many connections from one place, your player number and internet address are also kept only in memory: while you are connected, and for at most 10 minutes after a wrong code.</li>
+        <li>To balance the game, our arena server writes one anonymous fight line to its log for every finished duel and league fight. The line holds the kind of fight (duel or league; in the league, whether it was one of a new player's easy first fights), the day (not the time), the rules version, who moved first, the result, how it ended, the number of turns and the duration; and for each side whether a person or the computer played, whether the connection dropped, how many moves the game made in its place, the level, stats, power, melee weapon, whether there was a shield and a bow or sling, the enchantments, the luck from charms, the number of power-ups in the satchel, how many times each move was made, how many blows landed or missed through luck, and how many arrows were shot and how many hit. Your gladiator's name and appearance, your player number, the room code, your league account and your internet address are not written, and we never match a line to anyone. The server's log records the moment each line was written; we write no time into the line and read the lines without it. The line is written in Europe too and does not depend on the switch in section 5. The log has a size limit; when it is full the oldest lines are deleted. Apart from this, the log gets only anonymous counts (such as that a fight started and ended).</li>
+        <li>When you open the duel screen or the Market, the game reads maintenance and news information from our website. We send nothing about you; GitHub, which hosts our website, sees the IP address of the connection, as with any website.</li>
       </ul>
 
-      <h2>10. Who sees it and how long it is kept</h2>
-      <p>We see the statistics, and Google processes them for us. Google's servers may be in other countries. Analytics records are kept for up to 14 months and then deleted. Cloud save backups stay on our EU server until you request deletion or stop using them. Purchase verification records are kept only as long as needed for refunds, fraud prevention and legal/tax obligations. To protect purchases and cloud saves against server loss, an encrypted copy of our server database is sent to Backblaze B2 (Canada, a country with an EU adequacy decision). It is encrypted on our server before it leaves, so Backblaze cannot read it, and every copy is deleted automatically within 30 days; after a deletion request your data therefore disappears from backups within 30 days as well. More: <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://firebase.google.com/support/privacy">Privacy in Firebase</a>.</p>
+      <h2>10. The league</h2>
+      <ul>
+        <li>The league opens only when Google Play Games is connected. In the league your phone sends the details listed in section 9 to our arena server the same way, plus a one-hour league ticket taken from your cloud save session.</li>
+        <li>Your league account is a keyed one-way hash (HMAC) of your Play Games player ID; we never store your name, email or raw ID. The server writes your league record to disk: rating, league, fight and defence counts, unclaimed league rewards, a report of your last 30 defences (the attacker's gladiator name, appearance, level, power and the result) and your latest league card (your gladiator's name, appearance, level, stats, items and satchel).</li>
+        <li><strong>In the league other players see your gladiator.</strong> If you fought a league fight in the last 14 days, your gladiator may appear as a rival to other players while you are away: they see its name, appearance, level, power and items. If you fought a league fight in the last 7 days, players in your league see your gladiator's name, appearance, rating and level on the ranking table. If you finish a week first in the top league, you are the champion of the next week: every league player, in any league, sees your gladiator's name, appearance, level, items and how many times you have been champion. If you do not want this, do not fight in the league: after 14 days you stop appearing as a rival, and after 7 days you are not on the ranking table.</li>
+        <li>To tune difficulty we write one anonymous measurement line per league fight: the day, the league, both sides' level and power, the rival type, the result, the number of turns and the duration. It holds no name, number or appearance. The anonymous fight line in section 9 is written for league fights too. If your statistics switch is on, your phone also sends the result of the fight to the game statistics in section 3.</li>
+        <li>Your league record stays on our server until you ask us to delete it, or until you have not entered the league for 12 months. A deletion request removes your league record together with your cloud save; from then on your gladiator no longer appears as a rival and leaves the ranking table and the championship. The number of times you have been champion stays until you ask us to delete it, even after 12 months without playing.</li>
+      </ul>
+
+      <h2>11. Who sees it and how long it is kept</h2>
+      <p>We see the statistics, and Google processes them for us. Google's servers may be in other countries. Analytics records are kept for up to 14 months and then deleted. Cloud saves stay on our server in Europe until you request deletion; section 10 says how long your league record stays. Purchase verification records are kept only as long as needed for refunds, fraud prevention and legal/tax obligations. To protect purchases, cloud saves and league records against server loss, an encrypted copy of these records is sent to Backblaze B2 (Canada, a country with an EU adequacy decision). It is encrypted on our server before it leaves, so Backblaze cannot read it, and every copy is deleted automatically within 30 days; after a deletion request your data therefore disappears from backups within 30 days as well. More: <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://firebase.google.com/support/privacy">Privacy in Firebase</a>.</p>
       <p>If you install the game from Google Play, Google keeps install and crash numbers under its own rules and shows them to us as totals.</p>
 
-      <h2>11. Your rights</h2>
+      <h2>12. Your rights</h2>
       <p>You can ask whether we hold data about you, ask for information, correction or deletion, or object. Write to the address above (or see <a href="delete-account.html">Delete your cloud save</a>); we answer within 30 days. Analytics records do not contain your name, so we usually cannot match them to you; uninstalling deletes the random analytics number. You may also complain to your local data protection authority.</p>
 
-      <h2>12. Age</h2>
+      <h2>13. Age</h2>
       <p>Bloodrome is intended for adult players aged 18 and over. It is not made for children or minors.</p>
 
-      <h2>13. Changes</h2>
-      <p>If a new online feature arrives, such as leagues, this page is updated before that version is released and its date changes.</p>
+      <h2>14. Changes</h2>
+      <p>If a new online feature arrives, this page is updated before that version is released and its date changes.</p>
       <footer class="muted">Main Mode Studio</footer>
     </main>
   </body>
