@@ -123,6 +123,10 @@ languages: `bloodrome-loop-whirlwind-en-*` and `-tr-*`, 6.4 seconds each, encode
 It was recorded from the game itself (Godot `--write-movie`, 1920x1080, 30 fps, commit `5e3cb7e2`) with the game's own
 blood setting off: a heavy sword hit at the Bridge Road ring, then the Whirlwind against Indigo Bora.
 
+The seven screenshots come in two languages as well: `bloodrome-shot-<name>.webp` on the English pages and
+`bloodrome-shot-<name>-tr.webp` on the Turkish ones, with the same hero as the Play store set. The camp and the Whirlwind
+are not in that set; they are captured on their own, the Whirlwind with the game's own blood setting off.
+
 On release day: store buttons and `chip-live` (home, product page), the "Live" stage, the "Games live" number,
 the FAQ's "Both games" lines, the `offers` block, the Google Play link in every footer and a press kit entry, in both languages.
 
@@ -170,6 +174,7 @@ Every public page has a Turkish twin at the same path under `/tr/` (`/tr/`, `/tr
 
 - A change to an English page's text or layout is made to its Turkish twin in the same commit.
   Copy the English markup and translate the text; keep classes, ids, `data-*` hooks and asset paths.
+  Only a picture or clip with game text in it has its own Turkish copy (`-tr` in its name).
 - In a Turkish page: `<html lang="tr">`, canonical and `og:url` on the `/tr/` address, `og:locale`
   `tr_TR` (alternate `en_US`), internal links to `/tr/…`, and the nav's language switch pointing to
   the English page (`EN`). English pages point to the Turkish one (`TR`).
