@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&amp;family=Inter:opsz,wght@14..32,400..700&amp;display=swap" />
-  <link rel="stylesheet" href="/assets/site.css?v=2026-12-22a" />
+  <link rel="stylesheet" href="/assets/site.css?v=2026-12-26a" />
   <link rel="preload" as="image" href="/assets/dynamitearena-keyart.webp" media="(min-width: 721px)" />
   <link rel="preload" as="image" href="/assets/dynamitearena-keyart-960.webp" media="(max-width: 720px)" />
   <meta property="og:type" content="website" />
@@ -29,7 +29,7 @@
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script src="/assets/home.js?v=2026-12-22a" defer></script>
+  <script src="/assets/home.js?v=2026-12-26a" defer></script>
   <!-- Short brand intro, once per browser session, never with reduced motion (see .intro in site.css) -->
   <script>try{if(!sessionStorage.getItem('mm-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-on');sessionStorage.setItem('mm-intro','1')}}catch(e){}</script>
   <script type="application/ld+json">
@@ -228,7 +228,7 @@
             <div class="roster-head">
               <div>
                 <h3 id="heroes-title" data-split>Kahramanını seç</h3>
-                <p>DynamiteArena'nın her kahramanının kendine özgü bir süperi var. Öne çıkarmak için birini seç.</p>
+                <p>On dört kahraman, on dört süper. Öne çıkarmak için birini seç.</p>
               </div>
               <div class="rail-controls" data-rail-controls>
                 <button class="rail-button" type="button" data-rail-prev aria-label="Önceki kahramanlar"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 6 9l5 5"/></svg></button>
@@ -258,6 +258,14 @@
               <li class="hero-card hero-card-pick tint-purple"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-guard.mp3"><img src="/assets/dynamitearena-hero-guard-full.webp" alt="" width="768" height="1152" loading="lazy" /><span class="hero-pick-name">Kalkanlı</span><span class="hero-pick-text">Bir darbeyi engelleyen kalkan açar.</span></button></li>
               <li class="hero-card hero-card-pick tint-teal"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-hopper.mp3"><img src="/assets/dynamitearena-hero-hopper-full.webp" alt="" width="768" height="1152" loading="lazy" /><span class="hero-pick-name">Zıpzıp</span><span class="hero-pick-text">Yaylı sıçramayla tehlikeden kurtulur.</span></button></li>
               <li class="hero-card hero-card-pick tint-pink"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-sticky.mp3"><img src="/assets/dynamitearena-hero-sticky-full.webp" alt="" width="768" height="1152" loading="lazy" /><span class="hero-pick-name">Sakızcı</span><span class="hero-pick-text">Düşmanı yavaşlatan yapış yapış sakız.</span></button></li>
+              <li class="hero-card hero-card-pick tint-red"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-sparky.mp3"><img src="/assets/dynamitearena-hero-sparky-full.webp" alt="" width="768" height="1152" loading="lazy" /><span class="hero-pick-name">Fişek</span><span class="hero-pick-text">Önüne dizdiği üç küçük fişek sırayla patlar.</span></button></li>
+              <li class="hero-card hero-card-pick tint-sky"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-gusty.mp3"><img src="/assets/dynamitearena-hero-gusty-full.webp" alt="" width="768" height="1152" loading="lazy" /><span class="hero-pick-name">Poyraz</span><span class="hero-pick-text">Yakındaki dinamitleri uzağa üfler.</span></button></li>
+              <li class="hero-card hero-card-pick tint-yellow"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-stacker.mp3"><img src="/assets/dynamitearena-hero-stacker-full.webp" alt="" width="768" height="1152" loading="lazy" /><span class="hero-pick-name">Usta</span><span class="hero-pick-text">Önüne kasa koyup yolu keser.</span></button></li>
+              <li class="hero-card hero-card-pick tint-indigo"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-switch.mp3"><img src="/assets/dynamitearena-hero-switch-full.webp" alt="" width="768" height="1152" loading="lazy" /><span class="hero-pick-name">Hokkabaz</span><span class="hero-pick-text">En yakın düşmanla yer değiştirir.</span></button></li>
+              <li class="hero-card hero-card-pick tint-wine"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-windup.mp3"><img src="/assets/dynamitearena-hero-windup-full.webp" alt="" width="768" height="1152" loading="lazy" /><span class="hero-pick-name">Oyuncakçı</span><span class="hero-pick-text">Kurmalı faresi, sırtında dinamitle dümdüz koşar.</span></button></li>
+              <li class="hero-card hero-card-pick tint-mint"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-diver.mp3"><img src="/assets/dynamitearena-hero-diver-full.webp" alt="" width="768" height="1152" loading="lazy" /><span class="hero-pick-name">Dalgıç</span><span class="hero-pick-text">Su balonuyla yakındaki dinamitleri söndürür.</span></button></li>
+              <li class="hero-card hero-card-pick tint-lime"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-boombox.mp3"><img src="/assets/dynamitearena-hero-boombox-full.webp" alt="" width="768" height="1152" loading="lazy" /><span class="hero-pick-name">Basçı</span><span class="hero-pick-text">Bas vuruşuyla yakındaki düşmanları uzağa savurur.</span></button></li>
+              <li class="hero-card hero-card-pick tint-bronze"><button class="hero-pick" type="button" aria-pressed="false" data-voice="/assets/dynamitearena-voice-ticker.mp3"><img src="/assets/dynamitearena-hero-ticker-full.webp" alt="" width="768" height="1152" loading="lazy" /><span class="hero-pick-name">Saatçi</span><span class="hero-pick-text">Yakındaki fitilleri 2 saniye durdurur.</span></button></li>
             </ul>
           </div>
         </div>

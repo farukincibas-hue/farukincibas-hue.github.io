@@ -565,6 +565,14 @@ h1, h2, h3, h4, p, li, dt, dd, blockquote { overflow-wrap: break-word; }
 .tint-purple { --tint: rgba(230, 128, 255, 0.2); --hero: #e680ff; }
 .tint-teal { --tint: rgba(26, 199, 173, 0.2); --hero: #1ac7ad; }
 .tint-pink { --tint: rgba(255, 102, 158, 0.2); --hero: #ff669e; }
+.tint-red { --tint: rgba(245, 61, 56, 0.2); --hero: #f53d38; }
+.tint-sky { --tint: rgba(115, 219, 255, 0.2); --hero: #73dbff; }
+.tint-yellow { --tint: rgba(255, 219, 51, 0.2); --hero: #ffdb33; }
+.tint-indigo { --tint: rgba(143, 139, 255, 0.2); --hero: #8f8bff; }
+.tint-wine { --tint: rgba(232, 96, 122, 0.2); --hero: #e8607a; }
+.tint-mint { --tint: rgba(112, 240, 189, 0.2); --hero: #70f0bd; }
+.tint-lime { --tint: rgba(199, 245, 41, 0.2); --hero: #c7f529; }
+.tint-bronze { --tint: rgba(217, 154, 91, 0.2); --hero: #d99a5b; }
 .hero-card div { padding: 14px 16px 18px; }
 .hero-card h4 { color: var(--ink); font-family: var(--display); font-size: 1.1875rem; font-weight: 800; }
 .hero-card p { margin-top: 4px; color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
@@ -1096,7 +1104,8 @@ h1, h2, h3, h4, p, li, dt, dd, blockquote { overflow-wrap: break-word; }
 }
 .spotlight-copy { position: relative; max-width: 27em; padding: clamp(28px, 4vw, 56px); }
 .spotlight-copy .eyebrow { color: var(--hero); }
-.spotlight-name { color: var(--ink); font-family: var(--display); font-size: clamp(2.5rem, 4.4vw, 4rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+/* One word, never split: "Oyuncakçı" is wider than the copy column and runs into the free space beside it */
+.spotlight-name { white-space: nowrap; color: var(--ink); font-family: var(--display); font-size: clamp(2.5rem, 4.4vw, 4rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
 .spotlight-text { margin: 12px 0 24px; color: var(--text); font-size: 1.1875rem; }
 .voice-button {
   display: inline-flex;

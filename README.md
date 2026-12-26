@@ -129,6 +129,8 @@ are not in that set; they are captured on their own, the Whirlwind with the game
 
 On release day: store buttons and `chip-live` (home, product page), the "Live" stage, the "Games live" number,
 the FAQ's "Both games" lines, the `offers` block, the Google Play link in every footer and a press kit entry, in both languages.
+The same day Bloodrome moves to the top of the homepage: first `.world` band and first `.game-index` row, above DynamiteArena
+(owner's decision, 26 December 2026). Until then it stays second, because it cannot be installed yet.
 
 ### Landscape games
 
@@ -157,7 +159,9 @@ Export the hero's full-body store render from the game repo
 `assets/dynamitearena-hero-<name>-full.webp` at 768×1152, which both pages use. Then copy the
 hero's menu pick line from the game (`assets/audio/voices/<hero>_pick_1.wav` in the game repo)
 to `assets/dynamitearena-voice-<name>.mp3` (mono, 64 kbps). Then add one `<li>` to the rail in
-both pages, picking one of the `.tint-*` classes:
+both pages (and their Turkish twins), giving the hero a `.tint-*` class of their own: the accent colour from the
+game's `character_catalog.gd`, lightened if the spotlight button's dark text would drop below 4.5:1. Then update the
+hero count (the roster line on both pages, the product page's tags and description, the press kit's Characters row):
 
 - `index.html`: copy one `<li class="hero-card hero-card-pick tint-…">` with its
   `<button class="hero-pick" data-voice="…">`. Pressing it moves the hero into the spotlight
@@ -181,7 +185,8 @@ Every public page has a Turkish twin at the same path under `/tr/` (`/tr/`, `/tr
 - Both pages carry the same three `hreflang` links (`en`, `tr`, `x-default` = English), and
   `sitemap.xml` lists both with the same alternates.
 - Words come from the games' own Turkish store listings, so the site matches the store: the heroes
-  are Patlatıcı, Mıknatıs, Tuzakçı, Kalkanlı, Zıpzıp and Sakızcı; the campaign is "Macera". Hero
+  are Patlatıcı, Mıknatıs, Tuzakçı, Kalkanlı, Zıpzıp, Sakızcı, Fişek, Poyraz, Usta, Hokkabaz, Oyuncakçı,
+  Dalgıç, Basçı and Saatçi; the campaign is "Macera". Hero
   voice lines are the same English exclamations as in the game. The spotlight button's label comes
   from `data-label` (`Hear {name}` / `Dinle: {name}`).
 - Adding a product: also add `tr/products/<slug>/index.html`, its row in the Turkish game index and
