@@ -20,14 +20,14 @@
   <body>
     <main>
       <h1>Bloodrome Privacy Policy</h1>
-      <p class="muted">Effective: 22 December 2026 · <a href="privacy-policy-tr.html">Türkçe</a></p>
-      <p>In short: Bloodrome never asks for your name, email or age. Connecting Google Play Games to back up your save is optional. Ads play only when you choose to watch one, and they are not chosen for you personally. In-app purchases are processed by Google Play. In a friend duel your gladiator reaches your friend through our arena server; the server does not keep the duel, it only writes an anonymous fight line. If you enter the league, other players also see your gladiator's name, appearance and power. We collect game statistics that do not name you, to make the game better; you can turn off what your phone sends in <strong>Settings</strong>.</p>
+      <p class="muted">Effective: 28 December 2026 · <a href="privacy-policy-tr.html">Türkçe</a></p>
+      <p>In short: Bloodrome never asks for your name, email or age. Connecting Google Play Games to back up your save is optional. Ads play only when you choose to watch one, and they are not chosen for you personally. In-app purchases are processed by Google Play. In a friend duel your gladiator reaches your friend through our arena server; the server does not keep the duel, it only writes an anonymous fight line. If you enter the league, other players also see your gladiator's name, appearance and power. Notifications arrive only if you allow them. We collect game statistics that do not name you, to make the game better; you can turn off what your phone sends in <strong>Settings</strong>.</p>
 
       <h2>1. Who we are</h2>
       <p>The data controller is Ömer Faruk İncibaş (Main Mode Studio), the developer of Bloodrome.<br />Email: <a href="mailto:info@mainmodestudio.com">info@mainmodestudio.com</a></p>
 
       <h2>2. What stays on your phone</h2>
-      <p>Unless you connect Google Play Games, your gladiator's name and look, your progress, gold, items and settings are stored only on your phone. Section 9 says what goes to our server in a friend duel, and section 10 what goes there in the league. Uninstalling the game deletes the local copy.</p>
+      <p>Unless you connect Google Play Games, your gladiator's name and look, your progress, gold, items and settings are stored only on your phone. Section 9 says what goes to our server in a friend duel, section 10 what goes there in the league, and section 11 what goes out when notifications are on. Uninstalling the game deletes the local copy.</p>
 
       <h2>3. Game statistics we collect</h2>
       <ul>
@@ -57,7 +57,7 @@
 
       <h2>8. Optional cloud save (Google Play Games)</h2>
       <p>You can play without ever signing in. If you tap <strong>Connect</strong> under <strong>Play Games</strong> in <strong>Settings</strong>, your phone sends a one-time Google Play Games sign-in code over HTTPS to our server (<code>bloodrome.mainmodestudio.com</code>). Our server verifies the code with Google, discards the Google access token immediately, and stores only a keyed one-way hash (HMAC) of your Play Games player ID — never your name, email or raw player ID — together with a copy of your save file (gladiator name, appearance, level, progress, items and gold) and a random session token so your save can be restored on another phone.</p>
-      <p>We do not use Google Play's Saved Games storage; your backup lives on our server. To stop backing up at any time, open <strong>Settings</strong> and tap <strong>Disconnect</strong>. To ask for deletion of your cloud save copy, see <a href="delete-account.html">Delete your cloud save</a> or email us. Google Play Games' own SDK may collect diagnostics, analytics and your player ID under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+      <p>We do not use Google Play's Saved Games storage; your backup lives on our server. To stop backing up at any time, open <strong>Settings</strong> and tap <strong>Disconnect</strong>. To ask for deletion of your cloud save copy, see <a href="delete-account.html">Delete your cloud save</a> or email us. While Play Games is connected, the achievements you earn are also added to your Google Play Games profile; your Play Games settings decide who can see them. After you disconnect, no new ones are added. Google Play Games' own SDK may collect diagnostics, analytics and your player ID under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
 
       <h2>9. Friend duels</h2>
       <ul>
@@ -65,7 +65,7 @@
         <li>Your friend in the same room sees your gladiator's name, appearance, level, stats, items and satchel, and you see theirs. Your random player number is not shown to them. Duels give no rewards.</li>
         <li>The room, both gladiators' details and the score between you are kept only in the server's memory and are deleted when you both leave the room or after 15 minutes with nothing happening in it. To limit room-code guessing and too many connections from one place, your player number and internet address are also kept only in memory: while you are connected, and for at most 10 minutes after a wrong code.</li>
         <li>To balance the game, our arena server writes one anonymous fight line to its log for every finished duel and league fight. The line holds the kind of fight (duel or league; in the league, whether it was one of a new player's easy first fights), the day (not the time), the rules version, who moved first, the result, how it ended, the number of turns and the duration; and for each side whether a person or the computer played, whether the connection dropped, how many moves the game made in its place, the level, stats, power, melee weapon, whether there was a shield and a bow or sling, the enchantments, the luck from charms, the number of power-ups in the satchel, how many times each move was made, how many blows landed or missed through luck, and how many arrows were shot and how many hit. Your gladiator's name and appearance, your player number, the room code, your league account and your internet address are not written, and we never match a line to anyone. The server's log records the moment each line was written; we write no time into the line and read the lines without it. The line is written in Europe too and does not depend on the switch in section 5. The log has a size limit; when it is full the oldest lines are deleted. Apart from this, the log gets only anonymous counts (such as that a fight started and ended).</li>
-        <li>When you open the duel screen or the Market, the game reads maintenance and news information from our website. We send nothing about you; GitHub, which hosts our website, sees the IP address of the connection, as with any website.</li>
+        <li>When you open the camp, the duel screen or the Market, the game reads maintenance and news information from our website. We send nothing about you; GitHub, which hosts our website, sees the IP address of the connection, as with any website.</li>
       </ul>
 
       <h2>10. The league</h2>
@@ -77,17 +77,26 @@
         <li>Your league record stays on our server until you ask us to delete it, or until you have not entered the league for 12 months. A deletion request removes your league record together with your cloud save; from then on your gladiator no longer appears as a rival and leaves the ranking table and the championship. The number of times you have been champion stays until you ask us to delete it, even after 12 months without playing.</li>
       </ul>
 
-      <h2>11. Who sees it and how long it is kept</h2>
-      <p>We see the statistics, and Google processes them for us. Google's servers may be in other countries. Analytics records are kept for up to 14 months and then deleted. Cloud saves stay on our server in Europe until you request deletion; section 10 says how long your league record stays. Purchase verification records are kept only as long as needed for refunds, fraud prevention and legal/tax obligations. To protect purchases, cloud saves and league records against server loss, an encrypted copy of these records is sent to Backblaze B2 (Canada, a country with an EU adequacy decision). It is encrypted on our server before it leaves, so Backblaze cannot read it, and every copy is deleted automatically within 30 days; after a deletion request your data therefore disappears from backups within 30 days as well. More: <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://firebase.google.com/support/privacy">Privacy in Firebase</a>.</p>
+      <h2>11. Notifications</h2>
+      <ul>
+        <li>You get no notifications unless you allow them, and that permission is the legal basis. You can turn them off at any time with the bell in Settings. Gift notes and reminders are made by your phone itself; nothing is sent for them.</li>
+        <li>Notes that you were beaten in the league, that the league week is ending, and news about the game are delivered by Google's notification service (Firebase Cloud Messaging). For this your phone registers with Google and gets a random notification number. For news it also joins the news list in the language of your game.</li>
+        <li>When you enter the league, your phone sends this number and its time difference to our arena server; we use the time difference so that we do not send notes at night. The server keeps them with your league account, together with the day of the last note. If you never enter the league, our server never receives a notification number.</li>
+        <li>What Google receives for a league note: your notification number, the name of the gladiator who beat you, and how many rivals beat you or your rank. Your own gladiator's name is not sent.</li>
+        <li>When you turn notifications off, your phone deletes its registration at Google; the number on our server is deleted the next time you enter the league or when the first note cannot be delivered. It is also deleted if you do not enter the league for 30 days, if your league record is deleted, or if Google tells us the game was removed. The number is never part of our backups.</li>
+      </ul>
+
+      <h2>12. Who sees it and how long it is kept</h2>
+      <p>We see the statistics, and Google processes them for us. Google delivers notifications for us. Google's servers may be in other countries. Analytics records are kept for up to 14 months and then deleted. Cloud saves stay on our server in Europe until you request deletion; section 10 says how long your league record stays. Purchase verification records are kept only as long as needed for refunds, fraud prevention and legal/tax obligations. To protect purchases, cloud saves and league records against server loss, an encrypted copy of these records is sent to Backblaze B2 (Canada, a country with an EU adequacy decision). It is encrypted on our server before it leaves, so Backblaze cannot read it, and every copy is deleted automatically within 30 days; after a deletion request your data therefore disappears from backups within 30 days as well. More: <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://firebase.google.com/support/privacy">Privacy in Firebase</a>.</p>
       <p>If you install the game from Google Play, Google keeps install and crash numbers under its own rules and shows them to us as totals.</p>
 
-      <h2>12. Your rights</h2>
+      <h2>13. Your rights</h2>
       <p>You can ask whether we hold data about you, ask for information, correction or deletion, or object. Write to the address above (or see <a href="delete-account.html">Delete your cloud save</a>); we answer within 30 days. Analytics records do not contain your name, so we usually cannot match them to you; uninstalling deletes the random analytics number. You may also complain to your local data protection authority.</p>
 
-      <h2>13. Age</h2>
+      <h2>14. Age</h2>
       <p>Bloodrome is intended for adult players aged 18 and over. It is not made for children or minors.</p>
 
-      <h2>14. Changes</h2>
+      <h2>15. Changes</h2>
       <p>If a new online feature arrives, this page is updated before that version is released and its date changes.</p>
       <footer class="muted">Main Mode Studio</footer>
     </main>
