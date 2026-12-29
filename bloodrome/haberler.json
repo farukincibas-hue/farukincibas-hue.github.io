@@ -1,0 +1,173 @@
+{
+ "v": 1,
+ "items": [
+  {
+   "id": "haberci",
+   "day": "2026-12-28",
+   "build": 14,
+   "pic": "camp",
+   "title": {
+    "de": "Der Herold ist da",
+    "en": "The Herald is here",
+    "es": "Llegó el Heraldo",
+    "fr": "Le crieur est arrivé",
+    "id": "Pewarta sudah datang",
+    "pt": "O arauto chegou",
+    "tr": "Haberci geldi",
+    "ja": "知⁠ら⁠せ⁠屋⁠、​開⁠店⁠！",
+    "ko": "소⁠식⁠통⁠이 왔⁠어⁠요"
+   },
+   "body": {
+    "de": "Papagei Tuti sitzt jetzt oben auf dem Pfosten im Lager. Bläst Tuti ins Horn, gibt es Neues für dich. Auch deine Erfolge findest du hier, und jeder bringt ein bisschen Gold.",
+    "en": "Tuti the parrot now perches on the post in the camp. When Tuti blows the horn, there's news for you. Your achievements are here too, and each one pays a little gold.",
+    "es": "Tuti, el loro, ahora vive en lo alto del poste de la base. Cuando toca el cuerno, ¡hay noticias para ti! Aquí también están tus logros, y cada uno te da un poquito de oro.",
+    "fr": "Tuti le perroquet s’est installé en haut du poteau, au camp. Quand Tuti souffle dans son cor, il y a du nouveau pour vous. Vos succès sont ici aussi, et chacun rapporte un peu d’or.",
+    "id": "Tuti si burung nuri sekarang nongkrong di atas tiang di tengah kemah. Kalau Tuti meniup terompet, ada kabar buatmu! Pencapaianmu juga bisa dilihat di sini, dan tiap pencapaian berhadiah sedikit emas.",
+    "pt": "O papagaio Tuti agora mora no alto do poste da base. Se ele estiver tocando a corneta, tem novidade pra você. Suas conquistas também ficam aqui, e cada uma rende um pouquinho de ouro.",
+    "tr": "Papağan Tuti artık kamptaki direğin tepesinde. Borusunu öttürüyorsa sana bir haberi var. Kazanımların da onda. Her birinin ucunda biraz altın var.",
+    "ja": "オ⁠ウ⁠ム⁠の​ト⁠ゥ⁠テ⁠ィ⁠が⁠、​キ⁠ャ⁠ン⁠プ⁠の​柱⁠の​上⁠に​住⁠み⁠つ⁠き⁠ま⁠し⁠た⁠。​ラ⁠ッ⁠パ⁠を​吹⁠い⁠て⁠い⁠た⁠ら⁠、​お⁠知⁠ら⁠せ⁠が​届⁠い⁠た​合⁠図⁠で⁠す⁠。​実⁠績⁠も​こ⁠こ⁠で​見⁠ら⁠れ⁠ま⁠す⁠。​ひ⁠と⁠つ​達⁠成⁠す⁠る⁠ご⁠と⁠に⁠、​ゴ⁠ー⁠ル⁠ド⁠も​少⁠し​も⁠ら⁠え⁠ま⁠す⁠。",
+    "ko": "앵⁠무⁠새 투⁠티⁠가 캠⁠프 기⁠둥 위⁠에 자⁠리⁠를 잡⁠았⁠어⁠요⁠. 투⁠티⁠가 나⁠팔⁠을 불⁠고 있⁠으⁠면 새 소⁠식⁠이 있⁠다⁠는 뜻⁠이⁠에⁠요⁠. 업⁠적⁠도 여⁠기⁠서 볼 수 있⁠고⁠, 하⁠나 달⁠성⁠할 때⁠마⁠다 골⁠드⁠를 조⁠금 받⁠아⁠요⁠."
+   }
+  },
+  {
+   "id": "yol_devam",
+   "day": "2026-12-28",
+   "build": 13,
+   "pic": "salt_fair",
+   "title": {
+    "de": "Die Reise geht weiter",
+    "en": "The road goes on",
+    "es": "El camino sigue",
+    "fr": "La route continue",
+    "id": "Perjalanan berlanjut",
+    "pt": "A estrada continua",
+    "tr": "Yol devam ediyor",
+    "ja": "旅⁠は⁠つ⁠づ⁠く",
+    "ko": "길⁠은 계⁠속⁠된⁠다"
+   },
+   "body": {
+    "de": "Hinter dem Zyklopenpass hängen Plakate, auf denen du Kämpfe gewinnst, die noch gar nicht stattgefunden haben! Die neuen Stationen am Weg sind der Salzmarkt, der Schilfsee und das Hochlandfest.",
+    "en": "Beyond Cyclops Pass, posters show you winning fights you haven't fought yet! The new stops on the road are the Salt Fair, Reed Lake and the Highland Feast.",
+    "es": "Más allá del Paso del Cíclope hay carteles por todos lados. ¡Según ellos, ya ganaste peleas que ni siquiera han empezado! Las nuevas paradas son la Feria de la Sal, el Lago de los Juncos y la Fiesta Serrana.",
+    "fr": "Passé le Col du Cyclope, des affiches célèbrent vos victoires… dans des combats qui n’ont pas encore eu lieu ! Les nouvelles étapes de la route : la Fête du Sel, le Lac Roseau et la Fête des Cimes.",
+    "id": "Selepas Celah Siklops, poster bertebaran di mana-mana. Di poster kamu sudah menang, padahal laganya saja belum mulai! Perhentian baru di jalan: Pasar Garam, Danau Buluh, dan Pesta Pegunungan.",
+    "pt": "Depois da Passagem do Ciclope, tem cartaz por todo lado anunciando suas vitórias em lutas que nem aconteceram ainda! As novas paradas são a Feira do Sal, o Lago dos Juncos e a Festa da Serra.",
+    "tr": "Tepegöz Geçidi'nin ötesinde afişler asılı. Afişlere bakılırsa daha yapmadığın dövüşleri kazanmışsın! Yolun yeni durakları Tuz Panayırı, Sazlı Göl ve Yayla Şenliği.",
+    "ja": "一⁠つ⁠目⁠峠⁠の​先⁠は⁠、​ポ⁠ス⁠タ⁠ー⁠だ⁠ら⁠け⁠。​ど⁠れ⁠も​あ⁠な⁠た⁠の​勝⁠利⁠を​伝⁠え⁠て⁠い⁠ま⁠す⁠。​ま⁠だ​戦⁠っ⁠て⁠も​い⁠な⁠い⁠の⁠に⁠！ 新⁠し⁠い​行⁠き⁠先⁠は⁠、​塩⁠の​市⁠、​葦⁠原⁠の​湖⁠、​高⁠原⁠の​祭⁠り⁠で⁠す⁠。",
+    "ko": "외⁠눈⁠박⁠이 고⁠개 너⁠머⁠엔 포⁠스⁠터⁠가 잔⁠뜩 붙⁠어 있⁠어⁠요⁠. 아⁠직 치⁠르⁠지⁠도 않⁠은 경⁠기⁠에⁠서 벌⁠써 이⁠겼⁠다⁠네⁠요⁠! 다⁠음 행⁠선⁠지⁠는 소⁠금 장⁠터⁠, 갈⁠대 호⁠수⁠, 고⁠원 잔⁠치⁠예⁠요⁠."
+   }
+  },
+  {
+   "id": "sahneler",
+   "day": "2026-12-28",
+   "build": 13,
+   "pic": "mirror",
+   "title": {
+    "de": "Bühne frei!",
+    "en": "Champions take the stage",
+    "es": "Campeones en escena",
+    "fr": "Les champions en scène",
+    "id": "Juara naik panggung",
+    "pt": "Campeões em cena",
+    "tr": "Şampiyonlar sahnede",
+    "ja": "主⁠役⁠は​チ⁠ャ⁠ン⁠ピ⁠オ⁠ン",
+    "ko": "주⁠인⁠공⁠은 챔⁠피⁠언"
+   },
+   "body": {
+    "de": "Jeder Champion hat jetzt eine eigene Szene. Schon einen besiegt? Wähl ihn auf der Karte aus und drück auf SZENE ANSEHEN.",
+    "en": "Every champion now has a story scene. Already beaten one? Pick them on the map and press WATCH SCENE.",
+    "es": "Ahora cada campeón tiene su propia escena. ¿Ya venciste a alguno? Elígelo en el mapa y toca VER ESCENA.",
+    "fr": "Chaque champion a maintenant sa propre scène. Vous en avez déjà battu un ? Choisissez-le sur la carte et appuyez sur VOIR LA SCÈNE.",
+    "id": "Sekarang tiap juara punya adegan cerita sendiri. Sudah mengalahkan salah satunya? Pilih dia di peta, lalu tekan TONTON ADEGAN.",
+    "pt": "Agora cada campeão tem sua própria cena. Já venceu algum? Escolha esse campeão no mapa e toque em VER CENA.",
+    "tr": "Artık her şampiyonun bir hikâye sahnesi var. Yendiğin şampiyonu haritada seç, SAHNEYİ İZLE'ye bas.",
+    "ja": "チ⁠ャ⁠ン⁠ピ⁠オ⁠ン⁠全⁠員⁠に⁠、​そ⁠れ⁠ぞ⁠れ⁠の​物⁠語⁠を​描⁠い⁠た​シ⁠ー⁠ン⁠が​加⁠わ⁠り⁠ま⁠し⁠た⁠。​も⁠う​倒⁠し⁠た​相⁠手⁠な⁠ら⁠、​マ⁠ッ⁠プ⁠で​選⁠ん⁠で​「⁠シ⁠ー⁠ン⁠を​見⁠る⁠」⁠を​押⁠し⁠て⁠く⁠だ⁠さ⁠い⁠。",
+    "ko": "이⁠제 챔⁠피⁠언⁠마⁠다 사⁠연⁠이 담⁠긴 장⁠면⁠이 있⁠어⁠요⁠. 이⁠미 꺾⁠은 챔⁠피⁠언⁠이 있⁠나⁠요⁠? 지⁠도⁠에⁠서 그 챔⁠피⁠언⁠을 고⁠르⁠고 장⁠면 보⁠기⁠를 누⁠르⁠세⁠요⁠."
+   }
+  },
+  {
+   "id": "lig",
+   "day": "2026-12-25",
+   "build": 11,
+   "pic": "sand",
+   "title": {
+    "de": "Neue Liga, neues Glück",
+    "en": "An all-new league",
+    "es": "Liga nueva, vida nueva",
+    "fr": "La ligue fait peau neuve",
+    "id": "Liga serba baru",
+    "pt": "Liga de cara nova",
+    "tr": "Lig yenilendi",
+    "ja": "新⁠生⁠リ⁠ー⁠グ⁠、​開⁠幕",
+    "ko": "새⁠로⁠워⁠진 리⁠그"
+   },
+   "body": {
+    "de": "Jede Woche startet die Tabelle bei null: Wer oben steht, steigt auf, wer unten steht, steigt ab. Los geht's in der Sandliga. Verloren? Zeit für Rache!",
+    "en": "New standings every week: the top fighters move up, the bottom ones drop. It all starts in the Sand League. Beaten? Get your revenge.",
+    "es": "Cada semana la tabla empieza de cero: los primeros suben de liga y los últimos bajan. Todo comienza en la Liga de Arena. ¿Te ganaron? ¡Véngate!",
+    "fr": "Chaque semaine, un nouveau classement ! Les premiers montent de ligue, les derniers descendent. Tout commence en Ligue de Sable. Une défaite ? Vengez-vous !",
+    "id": "Tiap minggu klasemen dimulai dari nol. Petarung teratas naik liga, yang terbawah turun. Semua mulai dari Liga Pasir. Kalah? Ayo balas!",
+    "pt": "Toda semana a tabela recomeça do zero: os primeiros sobem de liga e os últimos caem. Tudo começa na Liga de Areia. Perdeu? Dê o troco!",
+    "tr": "Her hafta yeni bir sıralama başlar. Üsttekiler bir üst lige çıkar, alttakiler düşer. İlk basamak Kum Ligi. Yenildin mi? İntikamını al.",
+    "ja": "毎⁠週⁠、​順⁠位⁠を​リ⁠セ⁠ッ⁠ト⁠し⁠て​仕⁠切⁠り⁠直⁠し⁠。​上⁠位⁠は​昇⁠格⁠、​下⁠位⁠は​降⁠格⁠で⁠す⁠。​ま⁠ず⁠は​サ⁠ン⁠ド⁠リ⁠ー⁠グ⁠か⁠ら⁠。​負⁠け⁠た​相⁠手⁠に⁠は​リ⁠ベ⁠ン⁠ジ⁠し⁠ま⁠し⁠ょ⁠う⁠！",
+    "ko": "매⁠주 순⁠위 경⁠쟁⁠이 새⁠로 시⁠작⁠돼⁠요⁠. 상⁠위⁠권⁠은 승⁠격⁠, 하⁠위⁠권⁠은 강⁠등⁠! 첫 무⁠대⁠는 샌⁠드 리⁠그⁠예⁠요⁠. 졌⁠다⁠고⁠요⁠? 복⁠수⁠하⁠세⁠요⁠."
+   }
+  },
+  {
+   "id": "arenalar",
+   "day": "2026-12-22",
+   "build": 10,
+   "pic": "bazaar",
+   "title": {
+    "de": "Neue Arenen",
+    "en": "New arenas",
+    "es": "Nuevas arenas",
+    "fr": "Nouvelles arènes",
+    "id": "Arena baru",
+    "pt": "Novas arenas",
+    "tr": "Yeni arenalar",
+    "ja": "新⁠し⁠い​闘⁠技⁠場",
+    "ko": "새⁠로⁠운 투⁠기⁠장"
+   },
+   "body": {
+    "de": "Jede Station am Weg hat jetzt ihre eigene Arena. Das Publikum brüllt wie immer, aber die Aussicht ist schöner.",
+    "en": "Every stop on the road now has an arena of its own. The crowd is as loud as ever, but the view is better.",
+    "es": "Ahora cada parada del camino tiene su propia arena. El público grita igual que siempre, pero la vista es mucho mejor.",
+    "fr": "Chaque étape de la route a maintenant sa propre arène. La foule braille toujours autant, mais la vue est plus belle.",
+    "id": "Sekarang setiap perhentian punya arenanya sendiri. Penonton tetap berisik seperti biasa, tapi pemandangannya jauh lebih bagus.",
+    "pt": "Agora cada parada da estrada tem a sua própria arena. A torcida grita do mesmo jeito de sempre, mas a vista ficou bem melhor.",
+    "tr": "Artık her durağın kendi arenası var. Tribün yine bildiğin gibi bağırıyor ama manzara güzelleşti.",
+    "ja": "旅⁠先⁠ご⁠と⁠に⁠、​ひ⁠と⁠味⁠違⁠う​闘⁠技⁠場⁠が​で⁠き⁠ま⁠し⁠た⁠。​客⁠席⁠の​や⁠か⁠ま⁠し⁠さ⁠は​相⁠変⁠わ⁠ら⁠ず⁠で⁠す⁠が⁠、​景⁠色⁠は​ぐ⁠っ⁠と​よ⁠く⁠な⁠り⁠ま⁠し⁠た⁠。",
+    "ko": "이⁠제 들⁠르⁠는 곳⁠마⁠다 투⁠기⁠장⁠이 달⁠라⁠요⁠. 관⁠중⁠은 여⁠전⁠히 시⁠끄⁠럽⁠지⁠만 경⁠치⁠는 훨⁠씬 좋⁠아⁠졌⁠어⁠요⁠."
+   }
+  },
+  {
+   "id": "kasirga",
+   "day": "2026-12-20",
+   "build": 8,
+   "pic": "castle",
+   "title": {
+    "de": "Der Wirbelwind ist da",
+    "en": "The Whirlwind is here",
+    "es": "Llegó el Torbellino",
+    "fr": "Le Tourbillon est là",
+    "id": "Angin Puyuh sudah tiba",
+    "pt": "O Tornado chegou",
+    "tr": "Kasırga geldi",
+    "ja": "大⁠旋⁠風⁠、​登⁠場",
+    "ko": "회⁠오⁠리 등⁠장"
+   },
+   "body": {
+    "de": "Sobald du stark genug bist, gehört der Wirbelwind dir: Heb deinen Gegner mit der Waffe hoch, dreh dich im Kreis und lass los!",
+    "en": "Grow strong enough and the Whirlwind is yours: lift your rival on your weapon, spin, and let go.",
+    "es": "Cuando tengas fuerza suficiente, el Torbellino será tuyo: levanta a tu rival con el arma, gira y ¡a volar!",
+    "fr": "Gagnez en puissance et le Tourbillon est à vous : soulevez l’adversaire au bout de votre arme, tournez… et lâchez tout !",
+    "id": "Kalau kamu sudah cukup kuat, Angin Puyuh jadi milikmu! Angkat lawan dengan senjatamu, putar-putar, lalu lepaskan!",
+    "pt": "Fique forte o bastante e o Tornado é seu: erga o rival na ponta da arma, gire e solte!",
+    "tr": "Yeterince güçlendiğinde Kasırga senin. Rakibini silahının ucuna tak, döndür, fırlat!",
+    "ja": "強⁠く⁠な⁠れ⁠ば⁠、​大⁠旋⁠風⁠が​使⁠え⁠る⁠よ⁠う⁠に​な⁠り⁠ま⁠す⁠。​相⁠手⁠を​武⁠器⁠の​先⁠に​引⁠っ⁠か⁠け⁠て​持⁠ち⁠上⁠げ⁠、​ぶ⁠ん⁠回⁠し⁠て⁠、​放⁠り⁠投⁠げ⁠ま⁠し⁠ょ⁠う⁠！",
+    "ko": "충⁠분⁠히 강⁠해⁠지⁠면 회⁠오⁠리⁠를 쓸 수 있⁠어⁠요⁠. 상⁠대⁠를 무⁠기 끝⁠에 걸⁠어 올⁠려 빙⁠글⁠빙⁠글 돌⁠리⁠다⁠가 휙 날⁠려 버⁠리⁠세⁠요⁠!"
+   }
+  }
+ ]
+}
