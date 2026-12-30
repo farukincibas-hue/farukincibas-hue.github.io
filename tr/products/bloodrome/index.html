@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Bloodrome — Main Mode Studio</title>
-  <meta name="description" content="Bloodrome, İpek Yolu'nda geçen sıra tabanlı bir gladyatör oyunu: kocaman silahlar, her durakta yeni rakipler ve en sonda o durağın şampiyonu. Yakında Google Play'de." />
+  <meta name="description" content="Bloodrome, İpek Yolu'nda geçen sıra tabanlı bir gladyatör oyunu: kocaman silahlar, her durakta yeni rakipler ve en sonda o durağın şampiyonu. Google Play'de ücretsiz." />
   <meta name="theme-color" content="#071321" />
   <link rel="canonical" href="https://mainmodestudio.com/tr/products/bloodrome/" />
   <link rel="alternate" hreflang="en" href="https://mainmodestudio.com/products/bloodrome/" />
@@ -39,7 +39,7 @@
       "@id": "https://mainmodestudio.com/tr/products/bloodrome/#game",
       "name": "Bloodrome",
       "url": "https://mainmodestudio.com/tr/products/bloodrome/",
-      "description": "İpek Yolu'nda geçen sıra tabanlı bir gladyatör oyunu: kocaman silahlar, her durakta yeni rakipler ve en sonda o durağın şampiyonu. Kapalı testte, yakında Google Play'de.",
+      "description": "İpek Yolu'nda geçen sıra tabanlı bir gladyatör oyunu: kocaman silahlar, her durakta yeni rakipler ve en sonda o durağın şampiyonu. Google Play'de ücretsiz.",
       "image": "https://mainmodestudio.com/assets/og-bloodrome.jpg",
       "genre": [
         "Role-playing",
@@ -49,8 +49,14 @@
       "operatingSystem": "Android",
       "applicationCategory": "GameApplication",
       "playMode": [
-        "SinglePlayer"
+        "SinglePlayer",
+        "MultiPlayer"
       ],
+      "numberOfPlayers": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 2
+      },
       "inLanguage": [
         "en",
         "tr",
@@ -63,7 +69,18 @@
         "ko"
       ],
       "contentRating": "PEGI 16",
-      "creativeWorkStatus": "In closed test",
+      "datePublished": "2026-12",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://play.google.com/store/apps/details?id=com.mainmodestudio.bloodrome"
+      },
+      "installUrl": "https://play.google.com/store/apps/details?id=com.mainmodestudio.bloodrome",
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.mainmodestudio.bloodrome"
+      ],
       "author": {
         "@type": "Organization",
         "@id": "https://mainmodestudio.com/#studio",
@@ -116,11 +133,10 @@
   </header>
 
   <main id="main-content">
-    <!-- Not released yet: no store button. When it ships, copy the store buttons, price offer and installUrl from the DynamiteArena page. -->
     <section class="product-hero" aria-labelledby="product-title">
       <div>
         <nav class="breadcrumb" aria-label="Konum"><a href="/tr/#games">Oyunlar</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Bloodrome</span></nav>
-        <p class="chip chip-test">Yakında · Kapalı testte</p>
+        <p class="chip chip-live">Google Play'de yayında</p>
         <div class="product-title">
           <img src="/assets/bloodrome-icon.webp" alt="Bloodrome uygulama simgesi" width="76" height="76" />
           <div>
@@ -131,14 +147,15 @@
         <p class="product-tagline">Yaklaş. Sert vur. Geri çekil.</p>
         <p class="product-copy">Elinde paslı bir bıçak var, ayağında çizme yok, özgüvenin tam. Kervan şafakta yola çıkıyor. Yoldaki her hanın bir dövüş meydanı, her meydanın da seni yere sermek için bekleyen biri var.</p>
         <ul class="tag-row" aria-label="Oyun bilgileri">
-          <li>Android'e geliyor</li>
+          <li>Ücretsiz</li>
           <li>İpek Yolu</li>
           <li>İnternetsiz oynanır</li>
+          <li>Haftalık lig</li>
           <li>18 yaş ve üstü</li>
         </ul>
         <div class="button-row">
-          <a class="button button-gold" href="https://www.youtube.com/@MainModeStudio" target="_blank" rel="noopener">YouTube'da takip et <span aria-hidden="true">↗</span></a>
-          <a class="button" href="/tr/#games">Tüm oyunlar <span aria-hidden="true">→</span></a>
+          <a class="button button-gold" href="https://play.google.com/store/apps/details?id=com.mainmodestudio.bloodrome" target="_blank" rel="noopener">Google Play'de oyna <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://www.youtube.com/@MainModeStudio" target="_blank" rel="noopener">YouTube'da takip et <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="product-stage product-stage-wide">
@@ -200,10 +217,10 @@
           <aside class="glance" aria-labelledby="glance-title">
             <h2 id="glance-title">Kısaca</h2>
             <dl>
-              <div><dt>Durum</dt><dd>Kapalı testte</dd></div>
               <div><dt>Platform</dt><dd>Android, Google Play</dd></div>
               <div><dt>Fiyat</dt><dd>Ücretsiz</dd></div>
-              <div><dt>Diller</dt><dd>Türkçe, İngilizce ve başkaları</dd></div>
+              <div><dt>Oyuncular</dt><dd>İnternetsiz tek başına, çevrimiçi lig ve arkadaş düellosu</dd></div>
+              <div><dt>Diller</dt><dd>9</dd></div>
               <div><dt>Yaş sınırı</dt><dd>PEGI 16, 18 yaş ve üstü için</dd></div>
               <div><dt>Geliştirici</dt><dd>Main Mode Studio</dd></div>
             </dl>
@@ -215,11 +232,11 @@
     <section class="get-band" aria-labelledby="get-title">
       <div class="wrap">
         <div>
-          <p class="eyebrow">Yakında</p>
-          <h2 id="get-title">Bloodrome Google Play'e geliyor.</h2>
+          <p class="eyebrow">Oyunu indir</p>
+          <h2 id="get-title">Bloodrome Google Play'de ücretsiz.</h2>
         </div>
         <div class="button-row">
-          <a class="button button-dark" href="https://www.youtube.com/@MainModeStudio" target="_blank" rel="noopener">YouTube'da takip et <span aria-hidden="true">↗</span></a>
+          <a class="button button-dark" href="https://play.google.com/store/apps/details?id=com.mainmodestudio.bloodrome" target="_blank" rel="noopener">Google Play'de oyna <span aria-hidden="true">↗</span></a>
           <a class="button button-outline-dark" href="/tr/#games">Tüm oyunlar <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -227,7 +244,7 @@
 
     <section class="section" aria-labelledby="more-title">
       <div class="wrap">
-        <p class="eyebrow" id="more-title">Stüdyonun yayındaki oyunu</p>
+        <p class="eyebrow" id="more-title">Stüdyodan bir oyun daha</p>
         <a class="teaser-card" href="/tr/products/dynamitearena/">
           <img src="/assets/dynamitearena-feature.webp" alt="" width="1024" height="500" loading="lazy" />
           <span class="teaser-body">
@@ -275,6 +292,7 @@
           <div class="footer-product">
             <a href="/tr/products/bloodrome/" aria-current="page">Bloodrome</a>
             <div class="footer-product-links">
+              <a href="https://play.google.com/store/apps/details?id=com.mainmodestudio.bloodrome" target="_blank" rel="noopener">Google Play</a>
               <a href="/bloodrome-legal/privacy-policy-tr.html">Gizlilik</a>
             </div>
           </div>

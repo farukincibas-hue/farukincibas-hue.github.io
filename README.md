@@ -15,7 +15,7 @@ assets/home.js              Home page motion: fuse, embers, reveals, counters, h
 assets/<product>-*.webp     Product imagery (icon, feature graphic, screenshots, key art)
 assets/<product>-loop-*.*   Short muted gameplay loops (WebM + MP4 + poster), each under 1.5 MB
 assets/<product>-voice-*.mp3  Hero voice lines copied from the game (see "Adding a DynamiteArena hero")
-products/<slug>/index.html  One page per product; Bloodrome's is up before its release
+products/<slug>/index.html  One page per product
 press/index.html            Press kit: studio facts, game factsheets, downloadable images
 app-ads.txt                 AdMob verification — do not rename or move
 googlead7d1987f472b081.html Google Search Console ownership check — do not rename, move or delete
@@ -112,25 +112,26 @@ shows the address `mainmodestudio.com/bloodrome-legal`, so never rename or move 
 
 ### A game that is not out yet
 
-Bloodrome (closed test since 15 December 2026) is on the site before its release:
+A game can be on the site before its release (Bloodrome was, from 22 December 2026 until 30 December 2026):
 
 - `chip-test` instead of `chip-live`, no store button and no release date; the main button is YouTube.
-- Its images show no blood, and its age line (18+) stands next to its name: the same pages show a PEGI 3 game.
 - No `offers`, `installUrl` or `datePublished` in its structured data, and no press kit entry yet.
+- On release day: store buttons and `chip-live` (home, product page), the "Live" stage, the "Games live" number, the
+  at-a-glance strip and the FAQ on the homepage, the `offers` block, the Google Play link in every footer, a press kit
+  entry and the dates in `sitemap.xml`, in both languages.
 
-The homepage has a second gameplay loop above the Bloodrome band. The game's words show in it, so it comes in two
-languages: `bloodrome-loop-whirlwind-en-*` and `-tr-*`, 6.4 seconds each, encoded like the DynamiteArena loop below.
-It was recorded from the game itself (Godot `--write-movie`, 1920x1080, 30 fps, commit `5e3cb7e2`) with the game's own
-blood setting off: a heavy sword hit at the Bridge Road ring, then the Whirlwind against Indigo Bora.
+### Bloodrome
 
-The seven screenshots come in two languages as well: `bloodrome-shot-<name>.webp` on the English pages and
-`bloodrome-shot-<name>-tr.webp` on the Turkish ones, with the same hero as the Play store set. The camp and the Whirlwind
-are not in that set; they are captured on their own, the Whirlwind with the game's own blood setting off.
-
-On release day: store buttons and `chip-live` (home, product page), the "Live" stage, the "Games live" number,
-the FAQ's "Both games" lines, the `offers` block, the Google Play link in every footer and a press kit entry, in both languages.
-The same day Bloodrome moves to the top of the homepage: first `.world` band and first `.game-index` row, above DynamiteArena
-(owner's decision, 26 December 2026). Until then it stays second, because it cannot be installed yet.
+- First on the homepage: first `.world` band and first `.game-index` row, above DynamiteArena (owner's decision,
+  26 December 2026).
+- Its images show no blood, and its age line (18+) stands next to its name: the same pages show a PEGI 3 game.
+- The gameplay loop above its band shows the game's words, so it comes in two languages:
+  `bloodrome-loop-whirlwind-en-*` and `-tr-*`, 6.4 seconds each, encoded like the DynamiteArena loop below. It was
+  recorded from the game itself (Godot `--write-movie`, 1920x1080, 30 fps, commit `5e3cb7e2`) with the game's own blood
+  setting off: a heavy sword hit at the Bridge Road ring, then the Whirlwind against Indigo Bora.
+- The seven screenshots come in two languages as well: `bloodrome-shot-<name>.webp` on the English pages and
+  `bloodrome-shot-<name>-tr.webp` on the Turkish ones, with the same hero as the Play store set. The camp and the
+  Whirlwind are not in that set; they are captured on their own, the Whirlwind with the game's own blood setting off.
 
 ### Landscape games
 
