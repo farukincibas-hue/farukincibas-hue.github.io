@@ -2,6 +2,34 @@
  "v": 1,
  "items": [
   {
+   "id": "esyalar",
+   "day": "2026-12-30",
+   "build": 15,
+   "pic": "bazaar",
+   "title": {
+    "en": "What's in their hand?",
+    "tr": "Elinde ne var?",
+    "de": "Was hältst du da?",
+    "es": "¿Qué tiene en la mano?",
+    "fr": "Que cache cette main ?",
+    "id": "Ada apa di tangannya?",
+    "pt": "O que tem na mão?",
+    "ja": "手に持っているのは何？",
+    "ko": "손에 든 게 뭘까요?"
+   },
+   "body": {
+    "en": "You can now see every item a fighter uses: sherbets are drunk, powders fly. A roaring crowd pays far more gold and the league gives more XP. Losing costs more too, and walking out costs double.",
+    "tr": "Dövüşte kullanılan her eşya artık elde görünüyor: şerbetler içiliyor, tozlar uçuşuyor. Coşan tribün çok daha fazla altın, lig daha çok XP veriyor. Yenilgi de pahalandı, kaçmanın bedeli iki katı.",
+    "de": "Ab jetzt siehst du jeden Gegenstand in der Hand: Tränke werden getrunken, Pulver fliegt. Ein tobendes Publikum bringt viel mehr Gold, die Liga mehr XP. Verlieren kostet auch mehr, Verlassen sogar das Doppelte.",
+    "es": "Ahora ves cada objeto en la mano de quien lo usa: los néctares se beben, los polvos vuelan. Un público enloquecido da mucho más oro y la liga, más XP. Perder también cuesta más y abandonar, el doble.",
+    "fr": "Chaque objet utilisé se voit enfin : on boit les élixirs, les poudres volent. Une foule en délire rapporte bien plus d'or et la ligue plus d'XP. La défaite coûte plus cher, et l'abandon le double.",
+    "id": "Sekarang setiap barang yang dipakai terlihat di tangan: serbat diminum, bubuk beterbangan. Penonton yang heboh memberi jauh lebih banyak emas, liga memberi lebih banyak XP. Kalah lebih mahal, kabur dua kali lipat.",
+    "pt": "Agora dá para ver cada item na mão de quem usa: refrescos são bebidos, pós voam. A torcida em festa rende muito mais ouro e a liga dá mais XP. Perder também custa mais, e fugir custa o dobro.",
+    "ja": "使ったアイテムが手元に見えるようになりました。果実水はぐいっと飲み、粉はぱっと投げます。客席が沸けばゴールドが大幅アップ、リーグのXPも増えました。負けたときの出費も増え、途中で逃げればその二倍です。",
+    "ko": "이제 사용하는 아이템이 손에 보여요. 셔벗은 마시고, 가루는 뿌려요. 관중이 열광하면 골드가 훨씬 늘고, 리그 XP도 많아졌어요. 패배의 대가도 커졌고, 도망치면 두 배예요."
+   }
+  },
+  {
    "id": "haberci",
    "day": "2026-12-28",
    "build": 14,
