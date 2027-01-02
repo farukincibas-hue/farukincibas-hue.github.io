@@ -125,6 +125,9 @@ A game can be on the site before its release (Bloodrome was, from 22 December 20
 - First on the homepage: first `.world` band and first `.game-index` row, above DynamiteArena (owner's decision,
   26 December 2026).
 - Its images show no blood, and its age line (18+) stands next to its name: the same pages show a PEGI 3 game.
+- Its Google Play buttons on the homepage and on its own page carry a source tag (`referrer=utm_source%3Dmainmodestudio.com…`,
+  campaign `ana_sayfa` or `oyun_sayfasi`; 2 January 2027), so the store reports tell visitors from the site apart. Keep the tag when
+  a button is moved or copied. The structured data keeps the plain address.
 - The gameplay loop above its band shows the game's words, so it comes in two languages:
   `bloodrome-loop-whirlwind-en-*` and `-tr-*`, 6.4 seconds each, encoded like the DynamiteArena loop below. It was
   recorded from the game itself (Godot `--write-movie`, 1920x1080, 30 fps, commit `5e3cb7e2`) with the game's own blood
